@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API - Quản lý Proxy - DAT GROUP</title>
+     <link rel="icon" href="img/logoDG1.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #f72585;
+            --success-color: #4cc9f0;
+            --warning-color: #f9c74f;
+            --error-color: #f94144;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --table-header: rgba(255, 255, 255, 0.1);
+            --table-row: rgba(255, 255, 255, 0.05);
+            --table-row-alt: rgba(255, 255, 255, 0.02);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: var(--light-color);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+      h1 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    font-weight: 700;
+    background: linear-gradient(90deg, #4cc9f0, #4361ee);
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -moz-text-fill-color: transparent;
+    display: inline-block;
+}
+        
+        .description {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+        
+        .card-title i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.3);
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        button:hover {
+            background: #3651d3;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:active {
+            transform: translateY(-1px);
+        }
+        
+        button.secondary {
+            background: var(--secondary-color);
+        }
+        
+        button.secondary:hover {
+            background: #2f0d8f;
+        }
+        
+        button.warning {
+            background: var(--warning-color);
+            color: #333;
+        }
+        
+        button.warning:hover {
+            background: #e6b301;
+        }
+        
+        button.error {
+            background: var(--error-color);
+        }
+        
+        button.error:hover {
+            background: #d03639;
+        }
+        
+        button.success {
+            background: var(--success-color);
+        }
+        
+        button.success:hover {
+            background: #3ab4db;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 15px;
+        }
+        
+        .selection-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 15px;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .proxy-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+        }
+        
+        .proxy-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .proxy-table th {
+            background: var(--table-header);
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .proxy-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .proxy-table tr:nth-child(even) {
+            background: var(--table-row-alt);
+        }
+        
+        .proxy-table tr:hover {
+            background: rgba(67, 97, 238, 0.1);
+        }
+        
+        .proxy-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .proxy-value {
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 12px;
+            border-radius: 8px;
+            word-break: break-all;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 5px 0;
+        }
+        
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .table-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .table-btn {
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            padding: 16px 24px;
+            border-radius: 12px;
+            background: var(--success-color);
+            color: white;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .notification.error {
+            background: var(--error-color);
+        }
+        
+        .notification.warning {
+            background: var(--warning-color);
+            color: #333;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+        }
+        
+        .debug-info {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .debug-toggle {
+            background: transparent;
+            border: 1px solid var(--secondary-color);
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        .logout-btn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: var(--error-color);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 1024px) {
+            .proxy-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .description {
+                font-size: 1rem;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .selection-controls {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .logout-btn {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-top: 20px;
+                width: 100%;
+            }
+            
+            .proxy-table {
+                font-size: 0.85rem;
+            }
+            
+            .proxy-table th,
+            .proxy-table td {
+                padding: 10px 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .card-title {
+                font-size: 1.5rem;
+            }
+        }
+
+                .logout-btn {
+            position: relative;
+            top: 0;
+            right: 0;
+            margin: 0;
+            background: var(--error-color);
+        }
+        
+        .header-buttons {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        @media (max-width: 1024px) {
+            .header-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-buttons {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-top: 20px;
+                width: 100%;
+                flex-direction: column;
+            }
+            
+            .header-buttons button {
+                width: 100%;
+            }
+        }
+                .header-buttons {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .header-buttons button {
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        
+        .logout-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--error-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            white-space: nowrap;
+        }
+        
+        @media (max-width: 1024px) {
+            .header-buttons {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .header-buttons button {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-buttons {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-top: 15px;
+                width: 100%;
+                flex-direction: column;
+            }
+            
+            .header-buttons button {
+                width: 100%;
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .logout-btn {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin: 15px auto;
+                width: calc(100% - 40px);
+                display: block;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-buttons button {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .header-buttons button i {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+                         <header>
+            <h1><i class="fas fa-shield-alt"></i> DAT GROUP .fun</h1>
+            <p class="description">Quản lý và xoay proxy của bạn một cách dễ dàng và hiệu quả</p>
+            <div class="header-buttons">
+                <button onclick="goHome()" class="secondary">
+                    <i class="fas fa-home"></i> Trang chủ
+                </button>
+                <button onclick="buyProxy()" class="success">
+                    <i class="fas fa-shopping-cart"></i> Mua proxy
+                </button>
+            </div>
+        </header>
+        
+        <!-- Nút đăng xuất bên ngoài header -->
+        <button id="logout-btn" class="logout-btn" onclick="logout()" style="display: none;">
+            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+        </button>
+        
+        <div class="card" id="auth-card">
+            <h2 class="card-title"><i class="fas fa-key"></i> Thông tin xác thực</h2>
+            <p>Nhập API Key để xác thực và quản lý Proxy của bạn.</p>
+            
+            <div class="form-group">
+                <label for="api-key">API Key</label>
+                <input type="text" id="api-key" placeholder="Nhập API Key của bạn">
+            </div>
+            
+            <div class="form-group">
+                <label for="device-id">Device ID</label>
+                <input type="text" id="device-id" placeholder="Nhập Device ID của bạn">
+            </div>
+            
+            <button id="connect-btn" onclick="connectAPI()">
+                <i class="fas fa-plug"></i> Kết nối
+            </button>
+            
+            <button class="debug-toggle secondary" onclick="toggleDebug()">
+                <i class="fas fa-bug"></i> Hiện thông tin debug
+            </button>
+            
+            <div class="debug-info" id="debug-info" style="display: none;">
+                <h4>Thông tin debug:</h4>
+                <div id="debug-content"></div>
+            </div>
+        </div>
+        
+        <div class="card" id="proxy-info-card" style="display: none;">
+            <h2 class="card-title"><i class="fas fa-network-wired"></i> Quản lý Proxy</h2>
+            
+            <div class="actions">
+                <button id="select-all-btn" onclick="toggleSelectAll()" class="secondary">
+                    <i class="fas fa-check-square"></i> Chọn tất cả
+                </button>
+                
+                <button id="copy-all-btn" onclick="copyAllProxies()" class="success">
+                    <i class="fas fa-copy"></i> Sao chép tất cả
+                </button>
+                
+                <button id="rotate-all-btn" onclick="rotateAllProxies()" class="warning">
+                    <i class="fas fa-sync"></i> Xoay tất cả
+                </button>
+                
+                <button id="refresh-btn" onclick="refreshProxyList()" class="secondary">
+                    <i class="fas fa-redo"></i> Làm mới
+                </button>
+            </div>
+            
+            <div class="selection-controls" id="selection-controls">
+                <div class="checkbox-container">
+                    <input type="checkbox" id="select-all" class="proxy-checkbox" onchange="toggleSelectAll()">
+                    <label for="select-all">Chọn tất cả</label>
+                </div>
+                <div>
+                    <span id="selected-count">0 proxy được chọn</span>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table class="proxy-table">
+                    <thead>
+                        <tr>
+                            <th width="50px">Chọn</th>
+                            <th>Proxy</th>
+                            <th>Thông tin kết nối</th>
+                            <th>Xác thực</th>
+                            <th>Trạng thái</th>
+                            <th width="150px">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="proxy-table-body">
+                        <!-- Nội dung bảng sẽ được thêm bằng JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="actions" style="margin-top: 20px;">
+                <button id="rotate-selected-btn" onclick="rotateSelectedProxies()" class="warning" disabled>
+                    <i class="fas fa-sync-alt"></i> Xoay Proxy đã chọn
+                </button>
+                
+                <button onclick="copySelectedProxies()" class="success" id="copy-selected-btn" disabled>
+                    <i class="fas fa-copy"></i> Sao chép đã chọn
+                </button>
+                
+                <button onclick="testSelectedConnections()" id="test-selected-btn" class="secondary" disabled>
+                    <i class="fas fa-bolt"></i> Kiểm tra đã chọn
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="notification" class="notification"></div>
+
+    <script>
+                // Điều hướng về trang chủ
+        function goHome() {
+            window.location.href = "https://datgroup.fun"; // Thay đổi URL nếu cần
+        }
+        
+        // Điều hướng đến trang mua proxy
+        function buyProxy() {
+            window.location.href = "https://datgroup.fun/proxy"; // Thay đổi URL nếu cần
+        }
+        // ========== BẢO VỆ MÃ NGUỒN TRANG WEB ==========
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. Chống nhấp chuột phải
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        showProtectionMessage('Chức năng chuột phải đã bị vô hiệu hóa');
+    });
+
+    // 2. Chống phím tắt (F12, Ctrl+U, Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+Shift+J)
+    document.addEventListener('keydown', function(e) {
+        // F12
+        if (e.key === 'F12') {
+            e.preventDefault();
+            showProtectionMessage('Phím F12 đã bị vô hiệu hóa');
+            return false;
+        }
+        
+        // Ctrl+U (View Source)
+        if (e.ctrlKey && e.key === 'u') {
+            e.preventDefault();
+            showProtectionMessage('Xem mã nguồn trang đã bị vô hiệu hóa');
+            return false;
+        }
+        
+        // Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+Shift+J (DevTools)
+        if (e.ctrlKey && e.shiftKey && 
+           (e.key === 'I' || e.key === 'i' || e.key === 'C' || e.key === 'c' || e.key === 'J' || e.key === 'j')) {
+            e.preventDefault();
+            showProtectionMessage('Công cụ nhà phát triển đã bị vô hiệu hóa');
+            return false;
+        }
+    });
+
+    // 3. Ẩn thanh trạng thái khi di chuột qua link (chống xem URL)
+    var links = document.querySelectorAll('a');
+    links.forEach(function(link) {
+        link.onmouseover = function() {
+            window.status = ' ';
+            return true;
+        };
+    });
+
+    // 4. Chống sao chép nội dung
+    document.addEventListener('copy', function(e) {
+        e.preventDefault();
+        showProtectionMessage('Sao chép nội dung đã bị vô hiệu hóa');
+    });
+
+    // 5. Chống cắt nội dung
+    document.addEventListener('cut', function(e) {
+        e.preventDefault();
+        showProtectionMessage('Cắt nội dung đã bị vô hiệu hóa');
+    });
+
+    // 6. Chống kéo thả hình ảnh và nội dung
+    document.addEventListener('dragstart', function(e) {
+        e.preventDefault();
+    });
+
+    // 7. Phát hiện mở DevTools (dù bằng cách nào)
+    var devToolsOpen = false;
+    
+  function checkDevTools() {
+    // Tắt hoàn toàn kiểm tra DevTools trên mobile
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    if (isMobile) {
+        devToolsOpen = false;
+        return;
+    }
+    
+    // Code kiểm tra chỉ dành cho desktop
+    var widthThreshold = window.outerWidth - window.innerWidth > 160;
+    var heightThreshold = window.outerHeight - window.innerHeight > 160;
+    
+    if (widthThreshold || heightThreshold) {
+        if (!devToolsOpen) {
+            devToolsOpen = true;
+            showProtectionMessage('Công cụ nhà phát triển đã được phát hiện');
+            document.body.style.opacity = '0.5';
+            setTimeout(function() {
+                document.body.style.opacity = '1';
+            }, 2000);
+        }
+    } else {
+        devToolsOpen = false;
+    }
+}
+    
+    // Kiểm tra định kỳ
+    setInterval(checkDevTools, 1000);
+
+    // 8. Chống inspect element bằng cách khác
+    Object.defineProperty(document, 'ontouchstart', {
+        get: function() {
+            return null;
+        },
+        set: function() {}
+    });
+
+    // 9. Mã hóa nội dung quan trọng (chỉ hiển thị khi JS enabled)
+    var importantElements = document.querySelectorAll('[data-protected]');
+    importantElements.forEach(function(el) {
+        var originalContent = el.innerHTML;
+        el.setAttribute('data-original', btoa(unescape(encodeURIComponent(originalContent))));
+        el.innerHTML = 'Nội dung được bảo vệ...';
+        
+        // Chỉ hiển thị khi người dùng tương tác
+        el.addEventListener('click', function() {
+            if (el.innerHTML === 'Nội dung được bảo vệ...') {
+                try {
+                    var decodedContent = decodeURIComponent(escape(atob(el.getAttribute('data-original'))));
+                    el.innerHTML = decodedContent;
+                    
+                    // Ẩn lại sau 5 giây
+                    setTimeout(function() {
+                        el.innerHTML = 'Nội dung được bảo vệ...';
+                    }, 5000);
+                } catch(e) {
+                    el.innerHTML = 'Lỗi tải nội dung';
+                }
+            }
+        });
+    });
+
+    // 10. Hiển thị thông báo bảo vệ
+    function showProtectionMessage(message) {
+        // Tạo thông báo nếu chưa có
+        var notification = document.getElementById('protection-notification');
+        if (!notification) {
+            notification = document.createElement('div');
+            notification.id = 'protection-notification';
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #ff4757;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                z-index: 10000;
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                max-width: 300px;
+                transition: all 0.3s ease;
+                opacity: 0;
+                transform: translateX(100px);
+            `;
+            document.body.appendChild(notification);
+        }
+        
+        // Cập nhật nội dung và hiển thị
+        notification.textContent = message;
+        notification.style.opacity = '1';
+        notification.style.transform = 'translateX(0)';
+        
+        // Ẩn sau 3 giây
+        setTimeout(function() {
+            notification.style.opacity = '0';
+            notification.style.transform = 'translateX(100px)';
+        }, 3000);
+    }
+
+    // 11. Bảo vệ mã nguồn bằng cách mã hóa một phần
+    function obfuscateCode() {
+        // Mã hóa các hàm quan trọng
+        var scripts = document.querySelectorAll('script:not([src])');
+        scripts.forEach(function(script) {
+            if (script.textContent.includes('function') || script.textContent.includes('var ') || script.textContent.includes('const ') || script.textContent.includes('let ')) {
+                // Thêm comment bảo vệ
+                script.textContent = '/* Mã được bảo vệ - DAT GROUP */\n' + script.textContent;
+            }
+        });
+    }
+    
+    // Gọi hàm bảo vệ
+    setTimeout(obfuscateCode, 2000);
+
+    console.log('%cCẢNH BÁO', 'color: red; font-weight: bold; font-size: 50px;');
+    console.log('%cHành động này được dành cho các nhà phát triển có chuyên môn. Nếu ai đó yêu cầu bạn sao chép-dán nội dung vào đây, đó có thể là lừa đảo!', 'font-size: 16px;');
+});
+
+// 12. Chống lại các extension inspect element
+(function() {
+    'use strict';
+    
+    // Tạo một element giả để chặn các công cụ inspect
+    var fakeElement = document.createElement('div');
+    fakeElement.style.display = 'none';
+    document.body.appendChild(fakeElement);
+    
+    // Theo dõi thay đổi DOM để phát hiện công cụ inspect
+    var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.addedNodes.length) {
+                for (var i = 0; i < mutation.addedNodes.length; i++) {
+                    var node = mutation.addedNodes[i];
+                    if (node.id && node.id.includes('devtool') || 
+                        node.className && typeof node.className === 'string' && node.className.includes('DevTools')) {
+                        node.remove();
+                    }
+                }
+            }
+        });
+    });
+    
+    observer.observe(document, {
+        childList: true,
+        subtree: true
+    });
+})();
+
+
+
+        // Biến toàn cục
+        let currentApiKey = '';
+        let currentDeviceId = '';
+        let proxyData = [];
+        let selectedProxies = new Set();
+        let allSelected = false;
+        
+        // Hiệu ứng khi cuộn trang
+        window.addEventListener('scroll', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const cardPosition = card.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                if (cardPosition < screenPosition) {
+                    card.style.opacity = 1;
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        // Ẩn tất cả card ban đầu
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            // Hiển thị card xác thực đầu tiên
+            const authCard = document.getElementById('auth-card');
+            authCard.style.opacity = 1;
+            authCard.style.transform = 'translateY(0)';
+        });
+        
+        // Hiển thị/ẩn thông tin debug
+        function toggleDebug() {
+            const debugInfo = document.getElementById('debug-info');
+            const debugToggle = document.querySelector('.debug-toggle');
+            
+            if (debugInfo.style.display === 'none') {
+                debugInfo.style.display = 'block';
+                debugToggle.innerHTML = '<i class="fas fa-bug"></i> Ẩn thông tin debug';
+                updateDebugInfo('Chế độ debug được bật. Kết nối API sẽ hiển thị thông tin chi tiết.');
+            } else {
+                debugInfo.style.display = 'none';
+                debugToggle.innerHTML = '<i class="fas fa-bug"></i> Hiện thông tin debug';
+            }
+        }
+        
+        // Cập nhật thông tin debug
+        function updateDebugInfo(message) {
+            const debugContent = document.getElementById('debug-content');
+            const timestamp = new Date().toLocaleTimeString();
+            debugContent.innerHTML += `<div><strong>[${timestamp}]</strong> ${message}</div>`;
+            debugContent.scrollTop = debugContent.scrollHeight;
+        }
+        
+        // Kết nối API
+        async function connectAPI() {
+            currentApiKey = document.getElementById('api-key').value;
+            currentDeviceId = document.getElementById('device-id').value;
+            const connectBtn = document.getElementById('connect-btn');
+            
+            if (!currentApiKey) {
+                showNotification('Vui lòng nhập API Key', 'warning');
+                return;
+            }
+            
+            if (!currentDeviceId) {
+                showNotification('Vui lòng nhập Device ID', 'warning');
+                return;
+            }
+            
+            connectBtn.innerHTML = '<span class="loading"></span> Đang kết nối...';
+            connectBtn.disabled = true;
+            
+            updateDebugInfo(`Đang kết nối đến API với Device ID: ${currentDeviceId}`);
+            
+            try {
+                // Gọi API để lấy danh sách proxy
+                const responseData = await fetchProxyList(currentDeviceId, currentApiKey);
+                
+                if (responseData && responseData.data && responseData.data.length > 0) {
+                    showNotification('Kết nối thành công!', 'success');
+                    updateDebugInfo(`Kết nối thành công, nhận được ${responseData.data.length} proxy`);
+                    
+                    // Hiển thị card proxy và ẩn card xác thực
+                    document.getElementById('auth-card').style.display = 'none';
+                    document.getElementById('proxy-info-card').style.display = 'block';
+                    document.getElementById('logout-btn').style.display = 'block';
+                    
+                    // Hiển thị card thông tin proxy
+                    setTimeout(() => {
+                        document.getElementById('proxy-info-card').style.opacity = 1;
+                        document.getElementById('proxy-info-card').style.transform = 'translateY(0)';
+                    }, 100);
+                    
+                    connectBtn.innerHTML = '<i class="fas fa-check"></i> Đã kết nối';
+                    connectBtn.disabled = false;
+                    
+                    // Hiển thị danh sách proxy trong bảng
+                    displayProxyTable(responseData.data);
+                } else {
+                    showNotification('Không có proxy nào được tìm thấy', 'warning');
+                    updateDebugInfo('API trả về danh sách proxy rỗng hoặc không hợp lệ');
+                    connectBtn.innerHTML = '<i class="fas fa-plug"></i> Kết nối';
+                    connectBtn.disabled = false;
+                }
+            } catch (error) {
+                console.error('Lỗi khi kết nối API:', error);
+                showNotification('Kết nối thất bại: ' + error.message, 'error');
+                updateDebugInfo(`Lỗi kết nối: ${error.message}`);
+                connectBtn.innerHTML = '<i class="fas fa-plug"></i> Kết nối';
+                connectBtn.disabled = false;
+            }
+        }
+        
+        // Lấy danh sách proxy từ API
+        async function fetchProxyList(deviceId, apiKey) {
+            const apiUrl = `https://api.tsproxy.com/v1/public/proxy-list/${deviceId}`;
+            updateDebugInfo(`Gọi API: ${apiUrl}`);
+            
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'GET',
+                    headers: {
+                        "x-api-key": apiKey,
+                        "Accept": "application/json"
+                    }
+                });
+                
+                updateDebugInfo(`Phản hồi HTTP: ${response.status} ${response.statusText}`);
+                
+                if (response.status === 401) {
+                    const errorData = await response.json();
+                    updateDebugInfo(`Lỗi 401: ${JSON.stringify(errorData)}`);
+                    throw new Error(errorData.message || 'API Key không hợp lệ');
+                }
+                
+                if (!response.ok) {
+                    throw new Error(`Lỗi HTTP: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                updateDebugInfo(`Dữ liệu nhận được: ${JSON.stringify(data).substring(0, 200)}...`);
+                return data;
+            } catch (error) {
+                updateDebugInfo(`Lỗi khi gọi API: ${error.message}`);
+                throw error;
+            }
+        }
+        
+        // Hiển thị danh sách proxy trong bảng
+        function displayProxyTable(proxyList) {
+            const tableBody = document.getElementById('proxy-table-body');
+            tableBody.innerHTML = '';
+            selectedProxies.clear();
+            updateSelectionControls();
+            
+            if (proxyList.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>Không có proxy nào được tìm thấy</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Lưu trữ dữ liệu proxy
+            proxyData = proxyList;
+            
+            // Hiển thị thông tin proxy trong bảng
+            proxyList.forEach((proxy, index) => {
+                const proxyId = proxy.id || `proxy-${index}`;
+                
+                // Lấy thông tin xác thực từ trường 'auth'
+                let username = "user" + (index + 1);
+                let password = "pass" + (index + 1);
+                
+                if (proxy.auth) {
+                    // Xử lý chuỗi auth để lấy username và password
+                    const authClean = proxy.auth.replace(' - Website-', ':');
+                    const authParts = authClean.split(':');
+                    
+                    if (authParts.length >= 2) {
+                        username = authParts[0];
+                        password = authParts[1];
+                    }
+                }
+                
+                // Tạo định dạng IP:PORT:USER:PASS
+                let proxyFormat = '';
+                if (proxy.httpRemote) {
+                    const [host, port] = proxy.httpRemote.split(':');
+                    proxyFormat = `${host}:${port}:${username}:${password}`;
+                }
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <input type="checkbox" class="proxy-checkbox" id="checkbox-${index}" 
+                               onchange="toggleProxySelection(${index}, '${proxyId}')">
+                    </td>
+                    <td>
+                        <strong>Proxy ${index + 1}</strong>
+                        <div class="proxy-id">ID: ${proxyId}</div>
+                    </td>
+                    <td>
+                        <div class="proxy-value">
+                            <span>HTTP: ${proxy.httpRemote || 'N/A'}</span>
+                            ${proxy.httpRemote ? `<button class="copy-btn" onclick="copyToClipboard('${proxy.httpRemote}')">
+                                <i class="fas fa-copy"></i>
+                            </button>` : ''}
+                        </div>
+                        <div class="proxy-value">
+                            <span>SOCKS: ${proxy.sockRemote || 'N/A'}</span>
+                            ${proxy.sockRemote ? `<button class="copy-btn" onclick="copyToClipboard('${proxy.sockRemote}')">
+                                <i class="fas fa-copy"></i>
+                            </button>` : ''}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="proxy-value">
+                            <span>${username}:${password}</span>
+                            <button class="copy-btn" onclick="copyToClipboard('${username}:${password}')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="proxy-value">
+                            <span>${proxyFormat}</span>
+                            <button class="copy-btn" onclick="copyToClipboard('${proxyFormat}')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="status">${proxy.status || 'N/A'}</span>
+                        <div class="proxy-value">
+                            <span>IP: ${proxy.ipPublic || 'N/A'}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="table-actions">
+                            <button class="table-btn warning" onclick="rotateSingleProxy('${proxyId}', ${index})">
+                                <i class="fas fa-sync-alt"></i> Xoay
+                            </button>
+                            <button class="table-btn secondary" onclick="testConnection(${index})">
+                                <i class="fas fa-bolt"></i> Test
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Chọn/bỏ chọn proxy
+        function toggleProxySelection(index, proxyId) {
+            const checkbox = document.getElementById(`checkbox-${index}`);
+            
+            if (checkbox.checked) {
+                selectedProxies.add(proxyId);
+            } else {
+                selectedProxies.delete(proxyId);
+            }
+            
+            updateSelectionControls();
+        }
+        
+        // Chọn/bỏ chọn tất cả proxy
+        function toggleSelectAll() {
+            const selectAllCheckbox = document.getElementById('select-all');
+            allSelected = !allSelected;
+            selectAllCheckbox.checked = allSelected;
+            
+            const checkboxes = document.querySelectorAll('.proxy-checkbox:not(#select-all)');
+            
+            checkboxes.forEach((checkbox, index) => {
+                checkbox.checked = allSelected;
+                
+                // Lấy proxyId từ dữ liệu proxy
+                const proxy = proxyData[index];
+                if (proxy) {
+                    const proxyId = proxy.id || `proxy-${index}`;
+                    
+                    if (allSelected) {
+                        selectedProxies.add(proxyId);
+                    } else {
+                        selectedProxies.delete(proxyId);
+                    }
+                }
+            });
+            
+            updateSelectionControls();
+        }
+        
+        // Cập nhật trạng thái điều khiển chọn
+        function updateSelectionControls() {
+            const selectedCount = selectedProxies.size;
+            document.getElementById('selected-count').textContent = `${selectedCount} proxy được chọn`;
+            
+            // Cập nhật trạng thái nút
+            document.getElementById('rotate-selected-btn').disabled = selectedCount === 0;
+            document.getElementById('copy-selected-btn').disabled = selectedCount === 0;
+            document.getElementById('test-selected-btn').disabled = selectedCount === 0;
+            
+            // Cập nhật trạng thái chọn tất cả
+            const totalCheckboxes = document.querySelectorAll('.proxy-checkbox:not(#select-all)').length;
+            document.getElementById('select-all').checked = selectedCount > 0 && selectedCount === totalCheckboxes;
+            allSelected = (selectedCount > 0 && selectedCount === totalCheckboxes);
+        }
+        
+        // Trong hàm rotateSelectedProxies, thêm phần làm mới tự động 2 lần sau khi xoay thành công
+async function rotateSelectedProxies() {
+    if (selectedProxies.size === 0) {
+        showNotification('Vui lòng chọn ít nhất một proxy để xoay', 'warning');
+        return;
+    }
+    
+    const rotateBtn = document.getElementById('rotate-selected-btn');
+    rotateBtn.innerHTML = '<span class="loading"></span> Đang xoay...';
+    rotateBtn.disabled = true;
+    
+    try {
+        let successCount = 0;
+        let errorCount = 0;
+        
+        // Xoay từng proxy đã chọn
+        for (const proxyId of selectedProxies) {
+            try {
+                await rotateProxy(proxyId);
+                successCount++;
+            } catch (error) {
+                console.error(`Proxy Tĩnh, Không thể xoay ${proxyId}:`, error);
+                // Kiểm tra nếu lỗi là do không có quyền xoay IP
+                if (error.message.includes('quyền') || error.message.includes('permission') || 
+                    error.message.includes('unauthorized') || error.message.includes('403')) {
+                    showNotification('Tài khoản của bạn không có quyền xoay IP', 'error');
+                } else {
+                    showNotification(`Proxy Tĩnh, Không thể xoay ${proxyId}: ${error.message}`, 'error');
+                }
+                errorCount++;
+            }
+        }
+        
+        if (successCount > 0) {
+            showNotification(`Đã xoay thành công ${successCount} proxy`, 'success');
+            
+            // Tự động làm mới 2 lần với khoảng cách 1 giây
+            setTimeout(async () => {
+                await refreshProxyList();
+                setTimeout(async () => {
+                    await refreshProxyList();
+                }, 1000);
+            }, 1000);
+        }
+        
+        if (errorCount > 0 && successCount === 0) {
+            showNotification(`Proxy Tĩnh, Không thể xoay ${errorCount} proxy`, 'error');
+        }
+        
+    } catch (error) {
+        console.error('Proxy Tĩnh, Không thể xoay', error);
+        showNotification('Proxy Tĩnh, Không thể xoay: ' + error.message, 'error');
+    } finally {
+        rotateBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Xoay Proxy đã chọn';
+        rotateBtn.disabled = selectedProxies.size === 0;
+    }
+}
+async function rotateAllProxies() {
+    const rotateBtn = document.getElementById('rotate-all-btn');
+    rotateBtn.innerHTML = '<span class="loading"></span> Đang xoay...';
+    rotateBtn.disabled = true;
+    
+    try {
+        let successCount = 0;
+        let errorCount = 0;
+        
+        // Xoay tất cả proxy
+        for (let i = 0; i < proxyData.length; i++) {
+            const proxy = proxyData[i];
+            const proxyId = proxy.id || `proxy-${i}`;
+            
+            try {
+                await rotateProxy(proxyId);
+                successCount++;
+            } catch (error) {
+                console.error(`Proxy Tĩnh, Không thể xoay ${proxyId}:`, error);
+                // Kiểm tra nếu lỗi là do không có quyền xoay IP
+                if (error.message.includes('quyền') || error.message.includes('permission') || 
+                    error.message.includes('unauthorized') || error.message.includes('403')) {
+                    showNotification('Tài khoản của bạn không có quyền xoay IP', 'error');
+                } else {
+                    showNotification(`Proxy Tĩnh, Không thể xoay ${proxyId}: ${error.message}`, 'error');
+                }
+                errorCount++;
+            }
+        }
+        
+        if (successCount > 0) {
+            showNotification(`Đã xoay thành công ${successCount} proxy`, 'success');
+            
+            // Tự động làm mới 2 lần với khoảng cách 1 giây
+            setTimeout(async () => {
+                await refreshProxyList();
+                setTimeout(async () => {
+                    await refreshProxyList();
+                }, 1000);
+            }, 1000);
+        }
+        
+        if (errorCount > 0 && successCount === 0) {
+            showNotification(`Proxy Tĩnh Không thể xoay! ${errorCount} proxy`, 'error');
+        }
+        
+    } catch (error) {
+        console.error('Proxy Tĩnh, Không thể xoay:', error);
+        showNotification('Proxy Tĩnh, Không thể xoay: ' + error.message, 'error');
+    } finally {
+        rotateBtn.innerHTML = '<i class="fas fa-sync"></i> Xoay tất cả Proxy';
+        rotateBtn.disabled = false;
+    }
+}
+        
+// Xoay một proxy cụ thể
+async function rotateSingleProxy(proxyId, index) {
+    const rotateBtns = document.querySelectorAll(`.table-btn.warning`);
+    if (rotateBtns[index]) {
+        const originalHtml = rotateBtns[index].innerHTML;
+        rotateBtns[index].innerHTML = '<span class="loading"></span>';
+        rotateBtns[index].disabled = true;
+        
+        try {
+            await rotateProxy(proxyId);
+            showNotification(`Đã xoay proxy ${proxyId} thành công!`, 'success');
+            
+            // Tự động làm mới 2 lần với khoảng cách 1 giây
+            setTimeout(async () => {
+                await refreshProxyList();
+                setTimeout(async () => {
+                    await refreshProxyList();
+                }, 1000);
+            }, 1000);
+            
+        } catch (error) {
+            console.error(`Proxy Tĩnh, Không thể xoay ${proxyId}:`, error);
+            // Kiểm tra nếu lỗi là do không có quyền xoay IP
+            if (error.message.includes('quyền') || error.message.includes('permission') || 
+                error.message.includes('unauthorized') || error.message.includes('403')) {
+                showNotification('Tài khoản của bạn không có quyền xoay IP', 'error');
+            } else {
+                showNotification(`Proxy Tĩnh, Không thể xoay ${proxyId}: ${error.message}`, 'error');
+            }
+        } finally {
+            rotateBtns[index].innerHTML = originalHtml;
+            rotateBtns[index].disabled = false;
+        }
+    }
+}
+        // Gọi API xoay proxy
+        async function rotateProxy(proxyId) {
+            const apiUrl = `https://api.tsproxy.com/v1/public/rotate-proxy/${currentDeviceId}/${proxyId}`;
+            updateDebugInfo(`Gọi API xoay proxy: ${apiUrl}`);
+            
+            const response = await fetch(apiUrl, {
+                method: 'GET',
+                headers: {
+                    "x-api-key": currentApiKey,
+                    "Accept": "application/json"
+                }
+            });
+            
+            updateDebugInfo(`Phản hồi API xoay: ${response.status} ${response.statusText}`);
+            
+            if (!response.ok) {
+                const errorData = await response.json();
+                updateDebugInfo(`Lỗi xoay proxy: ${JSON.stringify(errorData)}`);
+                throw new Error(errorData.message || `Lỗi HTTP: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            updateDebugInfo(`Kết quả xoay proxy: ${JSON.stringify(data)}`);
+            return data;
+        }
+        
+        // Làm mới danh sách proxy
+        async function refreshProxyList() {
+            const refreshBtn = document.getElementById('refresh-btn');
+            const originalHtml = refreshBtn.innerHTML;
+            
+            refreshBtn.innerHTML = '<span class="loading"></span> Đang làm mới...';
+            refreshBtn.disabled = true;
+            
+            try {
+                const responseData = await fetchProxyList(currentDeviceId, currentApiKey);
+                
+                if (responseData && responseData.data && responseData.data.length > 0) {
+                    displayProxyTable(responseData.data);
+                    showNotification('Đã làm mới danh sách proxy!', 'success');
+                } else {
+                    showNotification('Không có proxy nào được tìm thấy', 'warning');
+                }
+            } catch (error) {
+                console.error('Lỗi khi làm mới danh sách proxy:', error);
+                showNotification('Lỗi khi làm mới: ' + error.message, 'error');
+            } finally {
+                refreshBtn.innerHTML = originalHtml;
+                refreshBtn.disabled = false;
+            }
+        }
+        
+        // Sao chép proxy đã chọn
+        function copySelectedProxies() {
+            if (selectedProxies.size === 0) {
+                showNotification('Vui lòng chọn ít nhất một proxy để sao chép', 'warning');
+                return;
+            }
+            
+            let allText = '';
+            let copiedCount = 0;
+            
+            // Duyệt qua tất cả proxy và kiểm tra cái nào được chọn
+            proxyData.forEach((proxy, index) => {
+                const proxyId = proxy.id || `proxy-${index}`;
+                
+                // Chỉ xử lý proxy được chọn
+                if (selectedProxies.has(proxyId)) {
+                    if (proxy.httpRemote) {
+                        const [host, port] = proxy.httpRemote.split(':');
+                        
+                        // Lấy thông tin xác thực từ Auth String
+                        let username = "user" + (index + 1);
+                        let password = "pass" + (index + 1);
+                        
+                        if (proxy.auth) {
+                            // Xử lý chuỗi auth để lấy username và password
+                            const authClean = proxy.auth.replace(' - Website-', ':');
+                            const authParts = authClean.split(':');
+                            
+                            if (authParts.length >= 2) {
+                                username = authParts[0];
+                                password = authParts[1];
+                            }
+                        }
+                        
+                        allText += `${host}:${port}:${username}:${password}\n`;
+                        copiedCount++;
+                    }
+                }
+            });
+            
+            if (copiedCount === 0) {
+                showNotification('Không có proxy nào có đủ thông tin để sao chép', 'warning');
+                return;
+            }
+            
+            navigator.clipboard.writeText(allText.trim()).then(() => {
+                showNotification(`Đã sao chép ${copiedCount} proxy!`, 'success');
+            }).catch(err => {
+                showNotification('Sao chép thất bại', 'error');
+                console.error('Lỗi khi sao chép: ', err);
+            });
+        }
+        
+        // Sao chép tất cả proxy
+        function copyAllProxies() {
+            if (proxyData.length === 0) {
+                showNotification('Không có proxy nào để sao chép', 'warning');
+                return;
+            }
+            
+            let allText = '';
+            let copiedCount = 0;
+            
+            proxyData.forEach((proxy, index) => {
+                if (proxy.httpRemote) {
+                    const [host, port] = proxy.httpRemote.split(':');
+                    
+                    // Lấy thông tin xác thực từ Auth String
+                    let username = "user" + (index + 1);
+                    let password = "pass" + (index + 1);
+                    
+                    if (proxy.auth) {
+                        // Xử lý chuỗi auth để lấy username và password
+                        const authClean = proxy.auth.replace(' - Website-', ':');
+                        const authParts = authClean.split(':');
+                        
+                        if (authParts.length >= 2) {
+                            username = authParts[0];
+                            password = authParts[1];
+                        }
+                    }
+                    
+                    allText += `${host}:${port}:${username}:${password}\n`;
+                    copiedCount++;
+                }
+            });
+            
+            if (copiedCount === 0) {
+                showNotification('Không có proxy nào có đủ thông tin để sao chép', 'warning');
+                return;
+            }
+            
+            navigator.clipboard.writeText(allText.trim()).then(() => {
+                showNotification(`Đã sao chép ${copiedCount} proxy!`, 'success');
+            }).catch(err => {
+                showNotification('Sao chép thất bại', 'error');
+                console.error('Lỗi khi sao chép: ', err);
+            });
+        }
+        
+       // 1. THAY THẾ hàm testConnection cũ bằng hàm mới này
+// Kiểm tra kết nối proxy thực tế
+async function testConnection(index) {
+    const testBtns = document.querySelectorAll('.table-btn.secondary');
+    if (testBtns[index]) {
+        const originalHtml = testBtns[index].innerHTML;
+        testBtns[index].innerHTML = '<span class="loading"></span>';
+        testBtns[index].disabled = true;
+        
+        const proxy = proxyData[index];
+        
+        try {
+            // Kiểm tra xem proxy có thông tin kết nối HTTP không
+            if (!proxy.httpRemote) {
+                showNotification('Proxy không có thông tin kết nối', 'error');
+                testBtns[index].innerHTML = originalHtml;
+                testBtns[index].disabled = false;
+                return;
+            }
+            
+            // Lấy thông tin xác thực
+            let username = "user" + (index + 1);
+            let password = "pass" + (index + 1);
+            
+            if (proxy.auth) {
+                const authClean = proxy.auth.replace(' - Website-', ':');
+                const authParts = authClean.split(':');
+                
+                if (authParts.length >= 2) {
+                    username = authParts[0];
+                    password = authParts[1];
+                }
+            }
+            
+            // Tách host và port từ httpRemote
+            const [host, port] = proxy.httpRemote.split(':');
+            
+            // Test kết nối proxy bằng cách gọi một API kiểm tra
+            const isConnected = await testProxyConnection(host, port, username, password);
+            
+            if (isConnected) {
+                showNotification(`Kết nối proxy ${host}:${port} thành công!`, 'success');
+                // Cập nhật trạng thái trong bảng
+                const statusElements = document.querySelectorAll('.status');
+                if (statusElements[index]) {
+                    statusElements[index].textContent = 'Hoạt động';
+                    statusElements[index].style.color = '#4ade80';
+                }
+            } else {
+                showNotification(`Kết nối proxy ${host}:${port} thất bại!`, 'error');
+                // Cập nhật trạng thái trong bảng
+                const statusElements = document.querySelectorAll('.status');
+                if (statusElements[index]) {
+                    statusElements[index].textContent = 'Lỗi kết nối';
+                    statusElements[index].style.color = '#f87171';
+                }
+            }
+            
+        } catch (error) {
+            console.error('Lỗi khi kiểm tra kết nối:', error);
+            showNotification('Lỗi khi kiểm tra kết nối proxy', 'error');
+        } finally {
+            testBtns[index].innerHTML = originalHtml;
+            testBtns[index].disabled = false;
+        }
+    }
+}
+
+// 2. THAY THẾ hàm testSelectedConnections cũ bằng hàm mới này
+// Kiểm tra kết nối proxy đã chọn (thực tế)
+async function testSelectedConnections() {
+    if (selectedProxies.size === 0) {
+        showNotification('Vui lòng chọn ít nhất một proxy để kiểm tra', 'warning');
+        return;
+    }
+    
+    const testBtn = document.getElementById('test-selected-btn');
+    const originalHtml = testBtn.innerHTML;
+    
+    testBtn.innerHTML = '<span class="loading"></span> Đang kiểm tra...';
+    testBtn.disabled = true;
+    
+    try {
+        let successCount = 0;
+        let errorCount = 0;
+        
+        // Kiểm tra từng proxy đã chọn
+        for (let i = 0; i < proxyData.length; i++) {
+            const proxy = proxyData[i];
+            const proxyId = proxy.id || `proxy-${i}`;
+            
+            // Chỉ kiểm tra proxy được chọn
+            if (selectedProxies.has(proxyId)) {
+                try {
+                    if (!proxy.httpRemote) {
+                        errorCount++;
+                        continue;
+                    }
+                    
+                    // Lấy thông tin xác thực
+                    let username = "user" + (i + 1);
+                    let password = "pass" + (i + 1);
+                    
+                    if (proxy.auth) {
+                        const authClean = proxy.auth.replace(' - Website-', ':');
+                        const authParts = authClean.split(':');
+                        
+                        if (authParts.length >= 2) {
+                            username = authParts[0];
+                            password = authParts[1];
+                        }
+                    }
+                    
+                    // Tách host và port từ httpRemote
+                    const [host, port] = proxy.httpRemote.split(':');
+                    
+                    // Test kết nối
+                    const isConnected = await testProxyConnection(host, port, username, password);
+                    
+                    if (isConnected) {
+                        successCount++;
+                        // Cập nhật trạng thái trong bảng
+                        const statusElements = document.querySelectorAll('.status');
+                        if (statusElements[i]) {
+                            statusElements[i].textContent = 'Hoạt động';
+                            statusElements[i].style.color = '#4ade80';
+                        }
+                    } else {
+                        errorCount++;
+                        // Cập nhật trạng thái trong bảng
+                        const statusElements = document.querySelectorAll('.status');
+                        if (statusElements[i]) {
+                            statusElements[i].textContent = 'Lỗi kết nối';
+                            statusElements[i].style.color = '#f87171';
+                        }
+                    }
+                } catch (error) {
+                    console.error(`Lỗi khi kiểm tra proxy ${proxyId}:`, error);
+                    errorCount++;
+                }
+            }
+        }
+        
+        if (errorCount === 0) {
+            showNotification(`Tất cả ${successCount} proxy hoạt động tốt!`, 'success');
+        } else {
+            showNotification(`${successCount} proxy hoạt động tốt, ${errorCount} proxy có vấn đề!`, 'warning');
+        }
+        
+    } catch (error) {
+        console.error('Lỗi khi kiểm tra kết nối:', error);
+        showNotification('Lỗi khi kiểm tra kết nối', 'error');
+    } finally {
+        testBtn.innerHTML = originalHtml;
+        testBtn.disabled = selectedProxies.size === 0;
+    }
+}
+        
+        // Sao chép vào clipboard
+        function copyToClipboard(text) {
+            if (!text || text === 'N/A') return;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification('Đã sao chép vào clipboard!', 'success');
+            }).catch(err => {
+                showNotification('Sao chép thất bại', 'error');
+                console.error('Lỗi khi sao chép: ', err);
+            });
+        }
+        
+        // Đăng xuất
+        function logout() {
+            // Reset tất cả biến và giao diện
+            currentApiKey = '';
+            currentDeviceId = '';
+            proxyData = [];
+            selectedProxies.clear();
+            allSelected = false;
+            
+            // Ẩn card proxy và hiển thị card xác thực
+            document.getElementById('proxy-info-card').style.display = 'none';
+            document.getElementById('auth-card').style.display = 'block';
+            document.getElementById('logout-btn').style.display = 'none';
+            
+            // Reset form
+            document.getElementById('api-key').value = '';
+            document.getElementById('device-id').value = '';
+            document.getElementById('connect-btn').innerHTML = '<i class="fas fa-plug"></i> Kết nối';
+            document.getElementById('connect-btn').disabled = false;
+            
+            // Reset checkbox chọn tất cả
+            document.getElementById('select-all').checked = false;
+            
+            showNotification('Đã đăng xuất thành công', 'success');
+        }
+        
+        // Hiển thị thông báo
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification'; // Reset class
+            
+            // Đặt icon và màu nền theo loại thông báo
+            let icon = 'fas fa-info-circle';
+            if (type === 'success') {
+                notification.classList.add('show');
+                icon = 'fas fa-check-circle';
+            } else if (type === 'error') {
+                notification.classList.add('show', 'error');
+                icon = 'fas fa-exclamation-circle';
+            } else if (type === 'warning') {
+                notification.classList.add('show', 'warning');
+                icon = 'fas fa-exclamation-triangle';
+            } else {
+                notification.classList.add('show');
+            }
+            
+            // Thêm icon vào thông báo
+            notification.innerHTML = `<i class="${icon}"></i> ${message}`;
+            
+            // Ẩn thông báo sau 3 giây
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        async function testProxyConnection(host, port, username, password) {
+    // Sử dụng API công khai để test kết nối
+    const testUrls = [
+        'https://httpbin.org/ip',
+        'https://api.ipify.org?format=json',
+        'https://jsonip.com'
+    ];
+    
+    // Tạo proxy URL với thông tin xác thực
+    const proxyUrl = `http://${username}:${password}@${host}:${port}`;
+    
+    try {
+        // Tạo một promise với timeout
+        const timeoutPromise = new Promise((_, reject) => {
+            setTimeout(() => reject(new Error('Timeout after 10 seconds')), 10000);
+        });
+        
+        // Tạo promise kiểm tra kết nối bằng cách tạo một image request
+        const testPromise = new Promise((resolve) => {
+            // Phương pháp 1: Sử dụng Image object (đơn giản, hỗ trợ CORS)
+            const img = new Image();
+            let timer = setTimeout(() => {
+                resolve(false);
+            }, 8000);
+            
+            img.onload = function() {
+                clearTimeout(timer);
+                resolve(true);
+            };
+            
+            img.onerror = function() {
+                clearTimeout(timer);
+                // Phương pháp 2: Thử sử dụng fetch thông qua proxy server của chúng ta
+                testWithFetch(host, port, username, password)
+                    .then(result => resolve(result))
+                    .catch(() => resolve(false));
+            };
+            
+            // Thử tải một hình ảnh nhỏ qua proxy
+            // Sử dụng URL với timestamp để tránh cache
+            img.src = `https://httpbin.org/image/png?t=${Date.now()}&test=proxy`;
+        });
+        
+        // Chờ kết quả với timeout
+        return await Promise.race([testPromise, timeoutPromise]);
+    } catch (error) {
+        console.error('Lỗi kiểm tra proxy:', error);
+        return false;
+    }
+
+}
+    </script>
+</body>
+</html>

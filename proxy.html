@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mua Proxy - DAT GROUP</title>
+    <link rel="icon" href="img/logoDG1.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Thêm Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #4e54c8;
+            --secondary-color: #8f94fb;
+            --accent-color: #ff6b6b;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .back-btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 40px 0;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .page-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        /* Proxy Packages */
+        .proxy-packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .package-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .package-card.popular {
+            border: 2px solid var(--primary-color);
+            transform: scale(1.05);
+        }
+        
+        .package-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        
+        .popular-tag {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 30px;
+            font-size: 0.8rem;
+            transform: rotate(45deg);
+        }
+        
+        .package-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .package-name {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .package-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .package-price span {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        
+        .package-features {
+            padding: 25px;
+        }
+        
+        .package-features ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .package-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .package-features li i {
+            color: var(--success-color);
+            margin-right: 10px;
+        }
+        
+        .select-package {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .select-package:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* Order Form */
+        .order-form-container {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            display: none;
+        }
+        
+        .order-form-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        .selected-package-info {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .selected-package-name {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .selected-package-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(78, 84, 200, 0.2);
+            outline: none;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+        }
+        
+        .quantity-btn {
+            background: var(--light-bg);
+            border: 1px solid #ddd;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quantity-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            margin: 0 5px;
+            font-size: 1rem;
+        }
+        
+        .total-price {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        .total-price span {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .submit-order {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .submit-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .submit-order i {
+            margin-right: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--white);
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer p {
+            color: #777;
+        }
+
+        /* QR Code Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+            transition: all 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: var(--danger-color);
+        }
+        
+        .modal-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .qr-code-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            padding: 10px;
+            background: white;
+        }
+        
+        .qr-code img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        
+        .bank-info {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .bank-info p {
+            margin: 5px 0;
+        }
+        
+        .bank-name {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .payment-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .payment-btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-cancel {
+            background: #f1f1f1;
+            color: #777;
+        }
+        
+        .btn-cancel:hover {
+            background: #e2e2e2;
+        }
+        
+        .btn-confirm {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .btn-confirm:hover {
+            background: #218838;
+        }
+        
+        /* Success Message */
+        .success-message {
+            text-align: center;
+            padding: 30px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+        
+        .success-message.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            color: var(--success-color);
+            margin-bottom: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .proxy-packages {
+                grid-template-columns: 1fr;
+            }
+            
+            .package-card.popular {
+                transform: scale(1);
+            }
+            
+            .package-card.popular:hover {
+                transform: translateY(-10px);
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .payment-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .payment-btn {
+                width: 100%;
+            }
+            
+            .qr-code {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+            /* Thêm hiệu ứng chuyển trang */
+    .page-transition {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    
+    .page-transition.hidden {
+        opacity: 0;
+        visibility: hidden;
+    }
+    
+    .loading-content {
+        text-align: center;
+        color: white;
+    }
+    /* CSS cho thông báo lưu ý quan trọng */
+.bank-info p:first-child {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border-left: 4px solid #ffc107;
+    font-weight: 600;
+    margin: 15px 0;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Làm nổi bật hơn khi di chuột qua */
+.bank-info p:first-child:hover {
+    background-color: #ffeaa7;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+    .loading-logo {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 20px;
+        animation: pulse 1.5s infinite;
+    }
+    
+    .loading-text {
+        font-size: 1.2rem;
+        font-weight: 500;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(0.95); opacity: 0.7; }
+        50% { transform: scale(1.05); opacity: 1; }
+        100% { transform: scale(0.95); opacity: 0.7; }
+    }
+    
+    /* Hiệu ứng cho các liên kết điều hướng */
+    a {
+        transition: all 0.3s ease;
+    }
+    
+    /* Hiệu ứng tải trang nội dung */
+    .main-content {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    
+    .main-content.loaded {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    /* Thêm hiệu ứng cho nút */
+    .btn-loading {
+        position: relative;
+        color: transparent !important;
+    }
+    
+    .btn-loading:after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 20px;
+        height: 20px;
+        margin: -10px 0 0 -10px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 0.8s linear infinite;
+    }
+    
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+    
+    /* Thêm hiệu ứng cho thông báo */
+    .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        border-radius: 8px;
+        color: white;
+        z-index: 1002;
+        transform: translateX(100%);
+        opacity: 0;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    
+    .notification.show {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    
+    .notification.success {
+        background-color: var(--success-color);
+    }
+    
+    .notification.error {
+        background-color: var(--danger-color);
+    }
+    
+    /* Hiệu ứng cho giỏ hàng */
+    .cart-indicator {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--primary-color);
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        z-index: 999;
+        transition: all 0.3s ease;
+    }
+    
+    .cart-indicator:hover {
+        transform: scale(1.1);
+    }
+    
+    .cart-count {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: var(--accent-color);
+        color: white;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    </style>
+    <script>
+// ========== BẢO VỆ MÃ NGUỒN TRANG WEB ==========
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. Chống nhấp chuột phải
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        showProtectionMessage('Chức năng chuột phải đã bị vô hiệu hóa');
+    });
+
+    // 2. Chống phím tắt (F12, Ctrl+U, Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+Shift+J)
+    document.addEventListener('keydown', function(e) {
+        // F12
+        if (e.key === 'F12') {
+            e.preventDefault();
+            showProtectionMessage('Phím F12 đã bị vô hiệu hóa');
+            return false;
+        }
+        
+        // Ctrl+U (View Source)
+        if (e.ctrlKey && e.key === 'u') {
+            e.preventDefault();
+            showProtectionMessage('Xem mã nguồn trang đã bị vô hiệu hóa');
+            return false;
+        }
+        
+        // Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+Shift+J (DevTools)
+        if (e.ctrlKey && e.shiftKey && 
+           (e.key === 'I' || e.key === 'i' || e.key === 'C' || e.key === 'c' || e.key === 'J' || e.key === 'j')) {
+            e.preventDefault();
+            showProtectionMessage('Công cụ nhà phát triển đã bị vô hiệu hóa');
+            return false;
+        }
+    });
+
+    // 3. Ẩn thanh trạng thái khi di chuột qua link (chống xem URL)
+    var links = document.querySelectorAll('a');
+    links.forEach(function(link) {
+        link.onmouseover = function() {
+            window.status = ' ';
+            return true;
+        };
+    });
+
+    // 4. Chống sao chép nội dung
+    document.addEventListener('copy', function(e) {
+        e.preventDefault();
+        showProtectionMessage('Sao chép nội dung đã bị vô hiệu hóa');
+    });
+
+    // 5. Chống cắt nội dung
+    document.addEventListener('cut', function(e) {
+        e.preventDefault();
+        showProtectionMessage('Cắt nội dung đã bị vô hiệu hóa');
+    });
+
+    // 6. Chống kéo thả hình ảnh và nội dung
+    document.addEventListener('dragstart', function(e) {
+        e.preventDefault();
+    });
+
+    // 7. Phát hiện mở DevTools (dù bằng cách nào)
+    var devToolsOpen = false;
+    
+    function checkDevTools() {
+        var widthThreshold = window.outerWidth - window.innerWidth > 160;
+        var heightThreshold = window.outerHeight - window.innerHeight > 160;
+        
+        if (widthThreshold || heightThreshold) {
+            if (!devToolsOpen) {
+                devToolsOpen = true;
+                showProtectionMessage('Công cụ nhà phát triển đã được phát hiện');
+                // Có thể chuyển hướng hoặc làm mờ nội dung
+                document.body.style.opacity = '0.5';
+                setTimeout(function() {
+                    document.body.style.opacity = '1';
+                }, 2000);
+            }
+        } else {
+            devToolsOpen = false;
+        }
+    }
+    
+    // Kiểm tra định kỳ
+    setInterval(checkDevTools, 1000);
+
+    // 8. Chống inspect element bằng cách khác
+    Object.defineProperty(document, 'ontouchstart', {
+        get: function() {
+            return null;
+        },
+        set: function() {}
+    });
+
+    // 9. Mã hóa nội dung quan trọng (chỉ hiển thị khi JS enabled)
+    var importantElements = document.querySelectorAll('[data-protected]');
+    importantElements.forEach(function(el) {
+        var originalContent = el.innerHTML;
+        el.setAttribute('data-original', btoa(unescape(encodeURIComponent(originalContent))));
+        el.innerHTML = 'Nội dung được bảo vệ...';
+        
+        // Chỉ hiển thị khi người dùng tương tác
+        el.addEventListener('click', function() {
+            if (el.innerHTML === 'Nội dung được bảo vệ...') {
+                try {
+                    var decodedContent = decodeURIComponent(escape(atob(el.getAttribute('data-original'))));
+                    el.innerHTML = decodedContent;
+                    
+                    // Ẩn lại sau 5 giây
+                    setTimeout(function() {
+                        el.innerHTML = 'Nội dung được bảo vệ...';
+                    }, 5000);
+                } catch(e) {
+                    el.innerHTML = 'Lỗi tải nội dung';
+                }
+            }
+        });
+    });
+
+    // 10. Hiển thị thông báo bảo vệ
+    function showProtectionMessage(message) {
+        // Tạo thông báo nếu chưa có
+        var notification = document.getElementById('protection-notification');
+        if (!notification) {
+            notification = document.createElement('div');
+            notification.id = 'protection-notification';
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #ff4757;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                z-index: 10000;
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                max-width: 300px;
+                transition: all 0.3s ease;
+                opacity: 0;
+                transform: translateX(100px);
+            `;
+            document.body.appendChild(notification);
+        }
+        
+        // Cập nhật nội dung và hiển thị
+        notification.textContent = message;
+        notification.style.opacity = '1';
+        notification.style.transform = 'translateX(0)';
+        
+        // Ẩn sau 3 giây
+        setTimeout(function() {
+            notification.style.opacity = '0';
+            notification.style.transform = 'translateX(100px)';
+        }, 3000);
+    }
+
+    // 11. Bảo vệ mã nguồn bằng cách mã hóa một phần
+    function obfuscateCode() {
+        // Mã hóa các hàm quan trọng
+        var scripts = document.querySelectorAll('script:not([src])');
+        scripts.forEach(function(script) {
+            if (script.textContent.includes('function') || script.textContent.includes('var ') || script.textContent.includes('const ') || script.textContent.includes('let ')) {
+                // Thêm comment bảo vệ
+                script.textContent = '/* Mã được bảo vệ - DAT GROUP */\n' + script.textContent;
+            }
+        });
+    }
+    
+    // Gọi hàm bảo vệ
+    setTimeout(obfuscateCode, 2000);
+
+    console.log('%cCẢNH BÁO', 'color: red; font-weight: bold; font-size: 50px;');
+    console.log('%cHành động này được dành cho các nhà phát triển có chuyên môn. Nếu ai đó yêu cầu bạn sao chép-dán nội dung vào đây, đó có thể là lừa đảo!', 'font-size: 16px;');
+});
+
+// 12. Chống lại các extension inspect element
+(function() {
+    'use strict';
+    
+    // Tạo một element giả để chặn các công cụ inspect
+    var fakeElement = document.createElement('div');
+    fakeElement.style.display = 'none';
+    document.body.appendChild(fakeElement);
+    
+    // Theo dõi thay đổi DOM để phát hiện công cụ inspect
+    var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.addedNodes.length) {
+                for (var i = 0; i < mutation.addedNodes.length; i++) {
+                    var node = mutation.addedNodes[i];
+                    if (node.id && node.id.includes('devtool') || 
+                        node.className && typeof node.className === 'string' && node.className.includes('DevTools')) {
+                        node.remove();
+                    }
+                }
+            }
+        });
+    });
+    
+    observer.observe(document, {
+        childList: true,
+        subtree: true
+    });
+})();
+</script>
+
+<style>
+    /* CSS để chống selection (bôi đen) */
+    body {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
+    
+    /* Cho phép selection trên các phần tử nhập liệu */
+    input, textarea, [contenteditable="true"] {
+        -webkit-user-select: text;
+        -moz-user-select: text;
+        -ms-user-select: text;
+        user-select: text;
+    }
+    
+    /* Ẩn mã nguồn trong view source */
+    html::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #fff;
+        z-index: -1;
+    }
+</style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="img/logoDG1.png" alt="DAT GROUP Logo">
+                    <span>DAT GROUP</span>
+                </a>
+            </div>
+            <a href="api.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> API Quản Lý
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <h1 class="page-title">Mua Proxy</h1>
+            
+            <!-- Proxy Packages -->
+            <div class="proxy-packages">
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3 class="package-name">GÓI THƯỜNG</h3>
+                        <div class="package-price">10.000<span>đ/ 1 tuần</span></div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 1 IP Proxy - 7 ngày</li>
+                            <li><i class="fas fa-check"></i> Tốc độ ổn định </li>
+                            <li><i class="fas fa-check"></i> Quốc Gia Việt Nam - Dân Cư</li>
+                            <li><i class="fas fa-check"></i> Băng thông không giới hạn</li>
+                            <li><i class="fas fa-check"></i> Bảo mật nâng cao</li>
+                        </ul>
+                        <button class="select-package" data-package="Thường" data-price="10000">Chọn gói</button>
+                    </div>
+                </div>
+                
+                <div class="package-card popular">
+                    <div class="popular-tag">PHỔ BIẾN</div>
+                    <div class="package-header">
+                        <h3 class="package-name">GÓI PRO</h3>
+                        <div class="package-price">25.000<span>đ/ 1 tháng</span></div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 1 IP Proxy - 30 ngày</li>
+                            <li><i class="fas fa-check"></i> Tốc độ cao - Hỗ Trợ API</li>
+                            <li><i class="fas fa-check"></i> Quốc Gia Việt Nam - Dân Cư</li>
+                            <li><i class="fas fa-check"></i> Băng thông không giới hạn</li>
+                            <li><i class="fas fa-check"></i> Bảo mật tối đa</li>
+                        </ul>
+                        <button class="select-package" data-package="Pro" data-price="25000">Chọn gói</button>
+                    </div>
+                </div>
+                
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3 class="package-name">GÓI VIP</h3>
+                        <div class="package-price">7.000<span>đ/ ... Ngày</span></div>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 1 IP Proxy - ... ngày</li>
+                            <li><i class="fas fa-check"></i> Tốc cơ bản</li>
+                            <li><i class="fas fa-check"></i> Quốc Gia US - Datacenter </li>
+                            <li><i class="fas fa-check"></i> Băng thông giới hạn</li>
+                            <li><i class="fas fa-check"></i> Bảo mật cơ bản</li>
+                        </ul>
+                        <button class="select-package" data-package="VIP" data-price="7000">Chọn gói</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Form -->
+            <div class="order-form-container" id="orderForm">
+                <h2 class="form-title">Đặt hàng</h2>
+                
+                <div class="selected-package-info">
+                    <div class="selected-package-name">Gói: <span id="selectedPackage">Pro</span></div>
+                    <div class="selected-package-price">Giá: <span id="packagePrice">300.000</span>đ/tháng</div>
+                </div>
+                
+                <form id="proxyOrderForm">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="Nhập email của bạn! Để nhận Proxy" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quantity">Số lượng</label>
+                        <div class="quantity-control">
+                            <button type="button" class="quantity-btn" id="decreaseQty">-</button>
+                            <input type="number" class="quantity-input" id="quantity" value="1" min="1" max="100">
+                            <button type="button" class="quantity-btn" id="increaseQty">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="total-price">
+                        Tổng cộng: <span id="totalAmount">300.000</span>đ
+                    </div>
+                    
+                    <button type="submit" class="submit-order">
+                        <i class="fas fa-shopping-cart"></i> Thanh toán
+                    </button>
+                </form>
+            </div>
+
+            <!-- Success Message (hidden by default) -->
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Thanh toán thành công!</h2>
+                <p>Cảm ơn bạn đã mua hàng. Proxy sẽ được gửi đến email của bạn trong vòng 5 phút.</p> 
+                <P>PROXY được gửi tự động qua "Hộp thư đến" hoặc "Thư Rác"</P>
+                <p>Mã đơn hàng: <span id="orderId"></span></p>
+                <button class="payment-btn btn-confirm" style="margin-top: 20px;" onclick="location.reload()">Mua thêm gói khác</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- QR Code Modal -->
+    <div class="modal" id="qrModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 class="modal-title">Thanh toán qua QR Code</h2>
+            
+            <div class="qr-code-container">
+                <div class="qr-code">
+                    <img src="img/QR.bank.jpg" alt="QR Code thanh toán">
+                </div>
+            </div>
+            
+           <div class="bank-info">
+    <p>Sau khi chuyển khoản, hãy bấm xác nhận: "tôi đã chuyển khoản" </p>
+    
+    <p>Ngân hàng: <span class="bank-name">TECHCOMBANK</span></p>
+    <p>Số tài khoản: <strong>66670999999999</strong></p>
+    <p>Chủ tài khoản: <strong>NGO AN DAT</strong></p>
+    <p>Số tiền: <strong><span id="paymentAmount">300.000</span>đ</strong></p>
+    <p>Nội dung: <strong>Có thể bỏ trống, hoặc điền: PROXY <span id="paymentPackage">Pro</span></strong></p>
+</div>
+            
+            <div class="payment-actions">
+                <button class="payment-btn btn-cancel" id="cancelPayment">Hủy bỏ</button>
+                <button class="payment-btn btn-confirm" id="confirmPayment">Tôi đã chuyển khoản</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 DAT GROUP. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Firebase configuration (phải giống với admin.html)
+       const firebaseConfig = {
+    apiKey: "AIzaSyB63eykmOAsVY_oT8YxlL30X74JERI3jiw",
+    authDomain: "datawebproxy-1505c.firebaseapp.com",
+    projectId: "datawebproxy-1505c",
+    storageBucket: "datawebproxy-1505c.firebasestorage.app",
+    messagingSenderId: "1098103609588",
+    appId: "1:1098103609588:web:b1b5c701ba0f225264e6a1",
+    measurementId: "G-ZYSZJSHTJC"
+};
+
+
+        
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Hàm gửi đơn hàng lên Firebase
+        async function submitOrderToFirebase(orderData) {
+            try {
+                // Sử dụng collection 'orders' thay vì 'proxyOrders'
+                const docRef = await db.collection('orders').add(orderData);
+                console.log("Đơn hàng đã được lưu với ID: ", docRef.id);
+                return docRef.id;
+            } catch (error) {
+                console.error("Lỗi khi thêm đơn hàng: ", error);
+                // Fallback: lưu vào localStorage
+                return saveOrderToLocalStorage(orderData);
+            }
+        }
+
+        // Hàm lưu đơn hàng vào localStorage (fallback)
+        function saveOrderToLocalStorage(orderData) {
+            // Sử dụng key 'orders' thay vì 'proxyOrders'
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const orderId = 'local-' + Date.now();
+            orderData.id = orderId;
+            orders.push(orderData);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            console.log('Đơn hàng đã được lưu cục bộ');
+            return orderId;
+        }
+        // Hàm reset trạng thái nút thanh toán
+function resetSubmitButton() {
+    const submitBtn = document.querySelector('.submit-order');
+    if (submitBtn) {
+        submitBtn.classList.remove('btn-loading');
+        submitBtn.disabled = false;
+    }
+}
+        document.addEventListener('DOMContentLoaded', function() {
+            const orderForm = document.getElementById('orderForm');
+            const selectedPackage = document.getElementById('selectedPackage');
+            const packagePrice = document.getElementById('packagePrice');
+            const quantityInput = document.getElementById('quantity');
+            const totalAmount = document.getElementById('totalAmount');
+            const decreaseBtn = document.getElementById('decreaseQty');
+            const increaseBtn = document.getElementById('increaseQty');
+            const orderFormElement = document.getElementById('proxyOrderForm');
+            const qrModal = document.getElementById('qrModal');
+            const closeModal = document.getElementById('closeModal');
+            const cancelPayment = document.getElementById('cancelPayment');
+            const confirmPayment = document.getElementById('confirmPayment');
+            const paymentAmount = document.getElementById('paymentAmount');
+            const paymentPackage = document.getElementById('paymentPackage');
+            const successMessage = document.getElementById('successMessage');
+            const orderIdElement = document.getElementById('orderId');
+            
+            let currentPrice = 0;
+            let currentOrder = null;
+
+            // Xử lý chọn gói proxy
+            document.querySelectorAll('.select-package').forEach(button => {
+                button.addEventListener('click', function() {
+                    const packageName = this.getAttribute('data-package');
+                    const price = parseInt(this.getAttribute('data-price'));
+                    
+                    selectedPackage.textContent = packageName;
+                    packagePrice.textContent = price.toLocaleString('vi-VN');
+                    currentPrice = price;
+                    
+                    updateTotalAmount();
+                    
+                    orderForm.classList.add('active');
+                    successMessage.classList.remove('active');
+                    
+                    // Cuộn đến form
+                    orderForm.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+            
+            // Xử lý tăng/giảm số lượng
+            decreaseBtn.addEventListener('click', function() {
+                if (parseInt(quantityInput.value) > 1) {
+                    quantityInput.value = parseInt(quantityInput.value) - 1;
+                    updateTotalAmount();
+                }
+            });
+            
+            increaseBtn.addEventListener('click', function() {
+                if (parseInt(quantityInput.value) < 100) {
+                    quantityInput.value = parseInt(quantityInput.value) + 1;
+                    updateTotalAmount();
+                }
+            });
+            
+            quantityInput.addEventListener('change', function() {
+                if (this.value < 1) this.value = 1;
+                if (this.value > 100) this.value = 100;
+                updateTotalAmount();
+            });
+            
+            // Cập nhật tổng tiền
+            function updateTotalAmount() {
+                const quantity = parseInt(quantityInput.value);
+                const total = currentPrice * quantity;
+                totalAmount.textContent = total.toLocaleString('vi-VN');
+            }
+            
+            // Xử lý mở modal QR code
+            orderFormElement.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('email').value;
+                const quantity = parseInt(quantityInput.value);
+                const total = currentPrice * quantity;
+                const packageName = selectedPackage.textContent;
+                
+                // Validate email
+                if (!email || !email.includes('@')) {
+                    alert('Vui lòng nhập email hợp lệ');
+                    return;
+                }
+                
+                // Lưu thông tin đơn hàng - CẬP NHẬT để khớp với admin
+             currentOrder = {
+    customerEmail: email,        // Đổi thành customerEmail
+    packageType: packageName,    // Đổi thành packageType
+    quantity: quantity,
+    totalAmount: total,          // Đổi thành totalAmount
+    status: 'pending',
+    orderDate: firebase.firestore.FieldValue.serverTimestamp() // Đổi thành orderDate
+};
+                
+                // Cập nhật thông tin trên modal
+                paymentAmount.textContent = total.toLocaleString('vi-VN');
+                paymentPackage.textContent = packageName;
+                
+                // Hiển thị modal
+                qrModal.classList.add('active');
+            });
+            
+            // Đóng modal
+            closeModal.addEventListener('click', function() {
+                qrModal.classList.remove('active');
+                resetSubmitButton(); // Thêm dòng này
+            });
+            
+            cancelPayment.addEventListener('click', function() {
+                qrModal.classList.remove('active');
+                resetSubmitButton(); // Thêm dòng này
+            });
+            
+            // Xử lý xác nhận thanh toán
+          // Xử lý xác nhận thanh toán
+confirmPayment.addEventListener('click', async function() {
+    // Đóng modal QR
+    qrModal.classList.remove('active');
+    
+    try {
+        // Lưu đơn hàng lên Firebase Firestore
+        const orderId = await submitOrderToFirebase(currentOrder);
+        
+        if (orderId) {
+            // Hiển thị thông báo thành công
+            orderIdElement.textContent = orderId;
+            orderForm.classList.remove('active');
+            successMessage.classList.add('active');
+            
+            // Cuộn đến thông báo thành công
+            successMessage.scrollIntoView({ behavior: 'smooth' });
+            
+            // Reset form
+            document.getElementById('email').value = '';
+            quantityInput.value = '1';
+            updateTotalAmount();
+            
+            resetSubmitButton(); // Thêm dòng này - Reset nút sau khi thành công
+        } else {
+            alert("Có lỗi xảy ra khi lưu đơn hàng. Vui lòng thử lại.");
+            resetSubmitButton(); // Thêm dòng này - Reset nút khi có lỗi
+        }
+    } catch (error) {
+        console.error("Lỗi khi xử lý đơn hàng: ", error);
+        alert("Có lỗi xảy ra khi xử lý đơn hàng. Vui lòng thử lại.");
+        resetSubmitButton(); // Thêm dòng này - Reset nút khi có lỗi
+    }
+});
+            
+            // Đóng modal khi click bên ngoài
+            window.addEventListener('click', function(e) {
+                if (e.target === qrModal) {
+                    qrModal.classList.remove('active');
+                    resetSubmitButton();
+                }
+            });
+        });
+
+          // Thêm mã JavaScript để xử lý hiệu ứng chuyển trang
+    document.addEventListener('DOMContentLoaded', function() {
+        // Ẩn hiệu ứng loading sau khi trang tải xong
+        setTimeout(function() {
+            document.getElementById('pageLoader').classList.add('hidden');
+            document.querySelector('.main-content').classList.add('loaded');
+        }, 1000);
+        
+        // Xử lý tất cả các liên kết để có hiệu ứng chuyển trang
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Chỉ xử lý các liên kết nội bộ
+                if (this.href && this.href.indexOf(window.location.origin) === 0) {
+                    e.preventDefault();
+                    const href = this.href;
+                    
+                    // Hiển thị hiệu ứng chuyển trang
+                    document.getElementById('pageLoader').classList.remove('hidden');
+                    
+                    // Chuyển hướng sau một khoảng thời gian ngắn
+                    setTimeout(function() {
+                        window.location.href = href;
+                    }, 500);
+                }
+            });
+        });
+        
+        // Thêm xử lý cho nút thanh toán để hiển thị trạng thái loading
+        document.getElementById('proxyOrderForm').addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.classList.add('btn-loading');
+            submitBtn.disabled = true;
+        });
+        
+        // Hàm hiển thị thông báo
+        window.showNotification = function(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Hiển thị thông báo
+            setTimeout(function() {
+                notification.classList.add('show');
+            }, 10);
+            
+            // Ẩn thông báo sau 3 giây
+            setTimeout(function() {
+                notification.classList.remove('show');
+                setTimeout(function() {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        };
+        
+        // Thêm chỉ báo giỏ hàng
+        const cartIndicator = document.createElement('div');
+        cartIndicator.className = 'cart-indicator';
+        cartIndicator.innerHTML = '<i class="fas fa-shopping-cart"></i><span class="cart-count">0</span>';
+        document.body.appendChild(cartIndicator);
+        
+        // Xử lý click vào giỏ hàng
+        cartIndicator.addEventListener('click', function() {
+            const orderForm = document.getElementById('orderForm');
+            if (orderForm.classList.contains('active')) {
+                orderForm.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                // Hiển thị gói phổ biến nhất
+                document.querySelector('.package-card.popular .select-package').click();
+            }
+        });
+        
+        // Cập nhật số lượng trong giỏ hàng
+        function updateCartIndicator() {
+            const cartCount = document.querySelector('.cart-count');
+            if (document.getElementById('orderForm').classList.contains('active')) {
+                cartCount.textContent = document.getElementById('quantity').value;
+            } else {
+                cartCount.textContent = '0';
+            }
+        }
+        
+        // Theo dõi thay đổi số lượng
+        document.getElementById('quantity').addEventListener('change', updateCartIndicator);
+        document.getElementById('decreaseQty').addEventListener('click', updateCartIndicator);
+        document.getElementById('increaseQty').addEventListener('click', updateCartIndicator);
+        
+        // Cập nhật ban đầu
+        updateCartIndicator();
+    });
+
+    // Thêm xử lý trước khi tải lại trang
+    window.addEventListener('beforeunload', function() {
+        document.getElementById('pageLoader').classList.remove('hidden');
+    });
+
+        
+    </script>
+
+
+<div class="page-transition" id="pageLoader">
+    <div class="loading-content">
+        <img src="img/logoDG1.png" alt="DAT GROUP Loading" class="loading-logo">
+        <div class="loading-text">Đang tải trang...</div>
+    </div>
+</div>
+</body>
+
+</html>

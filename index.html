@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAT GROUP - Dịch vụ Proxy, Thiết kế Website & Máy tính chuyên nghiệp</title>
+    <link rel="icon" href="img/logoDG1.png" type="image/png">
+    
+    <!-- Font Awesome và Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Thêm AOS Library cho hiệu ứng scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Link đến file CSS riêng -->
+    <link rel="stylesheet" href="index.css">
+
+    <script>
+// ========== BẢO VỆ MÃ NGUỒN TRANG WEB ==========
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. Chống nhấp chuột phải
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        showProtectionMessage('Chức năng chuột phải đã bị vô hiệu hóa');
+    });
+
+    // 2. Chống phím tắt (F12, Ctrl+U, Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+Shift+J)
+    document.addEventListener('keydown', function(e) {
+        // F12
+        if (e.key === 'F12') {
+            e.preventDefault();
+            showProtectionMessage('Phím F12 đã bị vô hiệu hóa');
+            return false;
+        }
+        
+        // Ctrl+U (View Source)
+        if (e.ctrlKey && e.key === 'u') {
+            e.preventDefault();
+            showProtectionMessage('Xem mã nguồn trang đã bị vô hiệu hóa');
+            return false;
+        }
+        
+        // Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+Shift+J (DevTools)
+        if (e.ctrlKey && e.shiftKey && 
+           (e.key === 'I' || e.key === 'i' || e.key === 'C' || e.key === 'c' || e.key === 'J' || e.key === 'j')) {
+            e.preventDefault();
+            showProtectionMessage('Công cụ nhà phát triển đã bị vô hiệu hóa');
+            return false;
+        }
+    });
+
+    // 3. Ẩn thanh trạng thái khi di chuột qua link (chống xem URL)
+    var links = document.querySelectorAll('a');
+    links.forEach(function(link) {
+        link.onmouseover = function() {
+            window.status = ' ';
+            return true;
+        };
+    });
+
+    // 4. Chống sao chép nội dung
+    document.addEventListener('copy', function(e) {
+        e.preventDefault();
+        showProtectionMessage('Sao chép nội dung đã bị vô hiệu hóa');
+    });
+
+    // 5. Chống cắt nội dung
+    document.addEventListener('cut', function(e) {
+        e.preventDefault();
+        showProtectionMessage('Cắt nội dung đã bị vô hiệu hóa');
+    });
+
+    // 6. Chống kéo thả hình ảnh và nội dung
+    document.addEventListener('dragstart', function(e) {
+        e.preventDefault();
+    });
+
+    // 7. Phát hiện mở DevTools (dù bằng cách nào)
+    var devToolsOpen = false;
+    
+    function checkDevTools() {
+        var widthThreshold = window.outerWidth - window.innerWidth > 160;
+        var heightThreshold = window.outerHeight - window.innerHeight > 160;
+        
+        if (widthThreshold || heightThreshold) {
+            if (!devToolsOpen) {
+                devToolsOpen = true;
+                showProtectionMessage('Công cụ nhà phát triển đã được phát hiện');
+                // Có thể chuyển hướng hoặc làm mờ nội dung
+                document.body.style.opacity = '0.5';
+                setTimeout(function() {
+                    document.body.style.opacity = '1';
+                }, 2000);
+            }
+        } else {
+            devToolsOpen = false;
+        }
+    }
+    
+    // Kiểm tra định kỳ
+    setInterval(checkDevTools, 1000);
+
+    // 8. Chống inspect element bằng cách khác
+    Object.defineProperty(document, 'ontouchstart', {
+        get: function() {
+            return null;
+        },
+        set: function() {}
+    });
+
+    // 9. Mã hóa nội dung quan trọng (chỉ hiển thị khi JS enabled)
+    var importantElements = document.querySelectorAll('[data-protected]');
+    importantElements.forEach(function(el) {
+        var originalContent = el.innerHTML;
+        el.setAttribute('data-original', btoa(unescape(encodeURIComponent(originalContent))));
+        el.innerHTML = 'Nội dung được bảo vệ...';
+        
+        // Chỉ hiển thị khi người dùng tương tác
+        el.addEventListener('click', function() {
+            if (el.innerHTML === 'Nội dung được bảo vệ...') {
+                try {
+                    var decodedContent = decodeURIComponent(escape(atob(el.getAttribute('data-original'))));
+                    el.innerHTML = decodedContent;
+                    
+                    // Ẩn lại sau 5 giây
+                    setTimeout(function() {
+                        el.innerHTML = 'Nội dung được bảo vệ...';
+                    }, 5000);
+                } catch(e) {
+                    el.innerHTML = 'Lỗi tải nội dung';
+                }
+            }
+        });
+    });
+
+    // 10. Hiển thị thông báo bảo vệ
+    function showProtectionMessage(message) {
+        // Tạo thông báo nếu chưa có
+        var notification = document.getElementById('protection-notification');
+        if (!notification) {
+            notification = document.createElement('div');
+            notification.id = 'protection-notification';
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #ff4757;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                z-index: 10000;
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                max-width: 300px;
+                transition: all 0.3s ease;
+                opacity: 0;
+                transform: translateX(100px);
+            `;
+            document.body.appendChild(notification);
+        }
+        
+        // Cập nhật nội dung và hiển thị
+        notification.textContent = message;
+        notification.style.opacity = '1';
+        notification.style.transform = 'translateX(0)';
+        
+        // Ẩn sau 3 giây
+        setTimeout(function() {
+            notification.style.opacity = '0';
+            notification.style.transform = 'translateX(100px)';
+        }, 3000);
+    }
+
+    // 11. Bảo vệ mã nguồn bằng cách mã hóa một phần
+    function obfuscateCode() {
+        // Mã hóa các hàm quan trọng
+        var scripts = document.querySelectorAll('script:not([src])');
+        scripts.forEach(function(script) {
+            if (script.textContent.includes('function') || script.textContent.includes('var ') || script.textContent.includes('const ') || script.textContent.includes('let ')) {
+                // Thêm comment bảo vệ
+                script.textContent = '/* Mã được bảo vệ - DAT GROUP */\n' + script.textContent;
+            }
+        });
+    }
+    
+    // Gọi hàm bảo vệ
+    setTimeout(obfuscateCode, 2000);
+
+    console.log('%cCẢNH BÁO', 'color: red; font-weight: bold; font-size: 50px;');
+    console.log('%cHành động này được dành cho các nhà phát triển có chuyên môn. Nếu ai đó yêu cầu bạn sao chép-dán nội dung vào đây, đó có thể là lừa đảo!', 'font-size: 16px;');
+});
+
+// 12. Chống lại các extension inspect element
+(function() {
+    'use strict';
+    
+    // Tạo một element giả để chặn các công cụ inspect
+    var fakeElement = document.createElement('div');
+    fakeElement.style.display = 'none';
+    document.body.appendChild(fakeElement);
+    
+    // Theo dõi thay đổi DOM để phát hiện công cụ inspect
+    var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.addedNodes.length) {
+                for (var i = 0; i < mutation.addedNodes.length; i++) {
+                    var node = mutation.addedNodes[i];
+                    if (node.id && node.id.includes('devtool') || 
+                        node.className && typeof node.className === 'string' && node.className.includes('DevTools')) {
+                        node.remove();
+                    }
+                }
+            }
+        });
+    });
+    
+    observer.observe(document, {
+        childList: true,
+        subtree: true
+    });
+})();
+</script>
+
+<style>
+    /* CSS để chống selection (bôi đen) */
+    body {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
+    
+    /* Cho phép selection trên các phần tử nhập liệu */
+    input, textarea, [contenteditable="true"] {
+        -webkit-user-select: text;
+        -moz-user-select: text;
+        -ms-user-select: text;
+        user-select: text;
+    }
+    
+    /* Ẩn mã nguồn trong view source */
+    html::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #fff;
+        z-index: -1;
+    }
+</style>
+</head>
+
+<body>
+     <!-- Header mới -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="img/logoDG1.png" alt="DAT GROUP Logo">
+                    <span>DAT GROUP</span>
+                </a>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#home" class="active">Trang chủ</a></li>
+                    <li><a href="proxy.html">PROXY</a></li>
+                    <li><a href="pc.html">PC</a></li>
+                    <li><a href="website.html">WEBSITE</a></li>
+                    <li><a href="https://zalo.me/0345777098">Liên hệ</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="api.html" class="btn login">
+                    <i class="fas fa-newspaper"></i> API
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61572545726677" class="btn register">
+                    <i class="fas fa-users"></i> Cộng Đồng
+                </a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section mới -->
+    <div class="hero-container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-tagline">
+                    <i class="fas fa-rocket"></i> SOFTWARE SERVICES
+                </div>
+                <h1 class="hero-title"> BỨT PHÁ GIỚI HẠN - CHINH PHỤC MỌI NỀN TẢNG </h1>
+                <p class="hero-subtitle"><strong>Giải pháp All-in-One:</strong> Kết hợp nhiều đơn vị</p>
+                
+              <div class="services">
+    <a href="#pricingProxy" class="service-btn">
+        <i class="fas fa-shield-alt"></i> Dịch Vụ PROXY
+    </a>
+    <a href="#pricingPc" class="service-btn">
+        <i class="fas fa-desktop"></i> Dịch Vụ PC
+    </a>
+    <a href="#pricingWebsite" class="service-btn">
+        <i class="fas fa-code"></i> Dịch Vụ WEBSITE
+    </a>
+</div>
+                
+                <div class="cta-buttons">
+                    <a href="https://zalo.me/0345777098" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Dùng thử miễn phí
+                    </a>
+                    <a href="https://zalo.me/0345777098" class="btn btn-secondary">
+                        <i class="fas fa-phone-alt"></i> Liên hệ ngay
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="floating-cards">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="card-title">PROXY BẢO MẬT</h3>
+                        <p class="card-content">🎯 PROXY bảo mật tối đa - Vượt tường lửa, tăng tốc độ truy cập</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <h3 class="card-title">MÁY TÍNH ĐỒNG BỘ</h3>
+                        <p class="card-content">💻 PC hiệu năng vượt trội - Đồng bộ hệ thống, vận hành mượt mà</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="card-title">THIẾT KẾ WEB</h3>
+                        <p class="card-content">🌐 WEBSITE đa dạng nền tảng, tối ưu trải nghiệm</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-particles" id="particles"></div>
+    </div>
+
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stat-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+                <h3>67000 ++</h3>
+                <p>IP Proxy Dân Cư</p>
+            </div>
+            <div class="stat-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                <h3>7000 ++</h3>
+                <p>IP PROXY DATACENTER</p>
+            </div>
+            <div class="stat-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+                <h3>200 ++</h3>
+                <p>Website Đã Thiết Kế</p>
+            </div>
+            <div class="stat-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+                <h3>100 ++</h3>
+                <p>PC Đã Bán</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-aos-duration="800">Dịch Vụ Nổi Bật</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Chúng tôi cung cấp các giải pháp công nghệ hàng đầu với chất lượng và dịch vụ tốt nhất</p>
+            
+            <div class="features-grid">
+                <div class="feature-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>PROXY BẢO MẬT</h3>
+                    <p>Hệ thống Proxy chất lượng cao với tốc độ ổn định và bảo mật tuyệt đối</p>
+                </div>
+                
+                <div class="feature-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>PC CHUYÊN NGHIỆP</h3>
+                    <p>Cung cấp PC với cấu hình mạnh mẽ, phù hợp cho mọi nhu cầu</p>
+                </div>
+                
+                <div class="feature-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>THIẾT KẾ WEBSITE</h3>
+                    <p>Thiết kế website chuyên nghiệp, hiện đại với giao diện thân thiện</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proxy Pricing Section -->
+    <section class="pricing" id="pricingProxy">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-aos-duration="800">Bảng Giá Dịch Vụ PROXY</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Lựa chọn gói proxy phù hợp với nhu cầu của bạn</p>
+            
+            <div class="pricing-cards">
+                <div class="pricing-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                    <div class="pricing-header">
+                        <h3>GÓI THƯỜNG</h3>
+                        <div class="price">10.000<span>đ/ 1 Tuần</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 1 IP Proxy - 7 ngày</li>
+                        <li><i class="fas fa-check"></i> Tốc độ ổn định</li>
+                        <li><i class="fas fa-check"></i> Quốc Gia Việt Nam - Dân Cư</li>
+                        <li><i class="fas fa-check"></i> Băng thông không giới hạn</li>
+                        <li><i class="fas fa-check"></i> Bảo mật cơ bản</li>
+                    </ul>
+                    <a href="proxy.html" class="pricing-btn">Đăng Ký Ngay</a>
+                </div>
+                
+                <div class="pricing-card popular" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+                    <div class="popular-tag">PHỔ BIẾN</div>
+                    <div class="pricing-header">
+                        <h3>GÓI PRO</h3>
+                        <div class="price">25.000<span>đ/ 1 tháng</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 1 IP Proxy - 30 ngày </li>
+                        <li><i class="fas fa-check"></i> Tốc độ cao</li>
+                        <li><i class="fas fa-check"></i> Quốc Gia Việt Nam - Dân Cư </li>
+                        <li><i class="fas fa-check"></i> Băng thông không giới hạn</li>
+                        <li><i class="fas fa-check"></i> Bảo mật nâng cao</li>
+                    </ul>
+                    <a href="proxy.html" class="pricing-btn">Đăng Ký Ngay</a>
+                </div>
+                
+                <div class="pricing-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+                    <div class="pricing-header">
+                        <h3>GÓI VIP </h3>
+                        <div class="price">70.000<span>đ/ 3 tháng</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 1 IP Proxy - 90 ngày </li>
+                        <li><i class="fas fa-check"></i> Tốc độ cực cao</li>
+                        <li><i class="fas fa-check"></i> Quốc Gia Việt Nam - Dân Cư</li>
+                        <li><i class="fas fa-check"></i> Băng thông không giới hạn</li>
+                        <li><i class="fas fa-check"></i> Bảo mật tối đa</li>
+                    </ul>
+                    <a href="proxy.html" class="pricing-btn">Đăng Ký Ngay</a>
+                </div>
+            </div>
+            
+            <div class="custom-plan" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500">
+                <p>Bạn cần gói proxy tùy chỉnh? <a href="https://zalo.me/0345777098">Liên hệ ngay</a> để được tư vấn gói phù hợp!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web Showcase Section -->
+    <section class="web-showcase">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-aos-duration="800">Thiết Kế Website Mẫu</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Khám phá những website ấn tượng mà chúng tôi đã thiết kế</p>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                    <div class="portfolio-image">
+                        <img src="img/Webthoitrang.png" alt="Website Mẫu 1">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Website Bán Hàng</h3>
+                        <p>Thiết kế website bán hàng với giao diện hiện đại, dễ sử dụng</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">E-commerce</span>
+                            <span class="portfolio-tag">Responsive</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+                    <div class="portfolio-image">
+                        <img src="img/BatDongSan.png" alt="Website Mẫu 2">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Website Doanh Nghiệp</h3>
+                        <p>Website chuyên nghiệp dành cho doanh nghiệp với đầy đủ tính năng</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Corporate</span>
+                            <span class="portfolio-tag">Professional</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+                    <div class="portfolio-image">
+                        <img src="img/dulich.png" alt="Website Mẫu 3">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Website Cá Nhân</h3>
+                        <p>Thiết kế website cá nhân độc đáo, thể hiện phong cách riêng</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Portfolio</span>
+                            <span class="portfolio-tag">Creative</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web Services Section -->
+    <section class="web-services" id="pricingWebsite">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-aos-duration="800">Dịch Vụ Thiết Kế Website</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Chúng tôi cung cấp các gói dịch vụ thiết kế website chuyên nghiệp</p>
+            
+            <div class="service-cards">
+                <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Thiết Kế Cơ Bản</h3>
+                    <p>Website với giao diện đẹp, responsive và các tính năng cơ bản</p>
+                    <div class="price">3.000.000<span>đ</span></div>
+                </div>
+                
+                <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Website Bán Hàng</h3>
+                    <p>Website bán hàng với đầy đủ tính năng quản lý và thanh toán</p>
+                    <div class="price">5.000.000<span>đ</span></div>
+                </div>
+                
+                <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+                    <div class="service-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Website Doanh Nghiệp</h3>
+                    <p>Website chuyên nghiệp với đầy đủ tính năng cho doanh nghiệp</p>
+                    <div class="price">7.000.000<span>đ</span></div>
+                </div>
+                
+                <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500">
+                    <div class="service-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Website Cao Cấp</h3>
+                    <p>Website cao cấp với thiết kế tùy chỉnh và tính năng đặc biệt</p>
+                    <div class="price">10.000.000<span>đ</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PC Features Section -->
+    <section class="pc-features" id="pricingPc">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-aos-duration="800">Dịch Vụ Máy Tính</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Cung cấp PC với cấu hình mạnh mẽ, phù hợp cho mọi nhu cầu</p>
+            
+            <div class="features-grid">
+                <div class="feature-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3>PC Văn Phòng</h3>
+                    <p>Cấu hình ổn định, phù hợp cho công việc văn phòng và học tập</p>
+                    <div class="price">6.700.000<span>đ</span></div>
+                </div>
+                
+                <div class="feature-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>PC Gaming</h3>
+                    <p>Cấu hình mạnh mẽ, chuyên dụng cho chơi game và đồ họa</p>
+                    <div class="price">9.700.000<span>đ</span></div>
+                </div>
+                
+                <div class="feature-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>PC Đồ Họa</h3>
+                    <p>Cấu hình cao cấp, tối ưu cho thiết kế đồ họa và render video</p>
+                    <div class="price">16.700.000<span>đ</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-aos-duration="800">Khách Hàng Nói Gì Về Chúng Tôi</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Những phản hồi tích cực từ khách hàng đã sử dụng dịch vụ của DAT GROUP</p>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                    <div class="testimonial-content">
+                        <p>"Dịch vụ proxy của DAT GROUP rất ổn định, tốc độ nhanh và hỗ trợ khách hàng rất nhiệt tình. Tôi sẽ tiếp tục sử dụng lâu dài."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="img/custom1.jpg" alt="Khách hàng 1">
+                        <div class="author-info">
+                            <h4>Cao Văn Hùng</h4>
+                            <span>Doanh nhân</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+                    <div class="testimonial-content">
+                        <p>"Website do DAT GROUP thiết kế rất chuyên nghiệp và đẹp mắt. Khả năng responsive tốt và tốc độ tải trang nhanh."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="img/custom2.jpg" alt="Khách hàng 2">
+                        <div class="author-info">
+                            <h4>Đoàn Trúc</h4>
+                            <span>Chủ shop thời trang</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+                    <div class="testimonial-content">
+                        <p>"PC tôi mua từ DAT GROUP có cấu hình mạnh, chạy mượt mà và giá cả phải chăng. Dịch vụ hậu mãi cũng rất tốt."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="img/custom3.jpg" alt="Khách hàng 3">
+                        <div class="author-info">
+                            <h4>TinTin TV</h4>
+                            <span>Streamer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-aos-duration="800">Liên Hệ Với Chúng Tôi</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Hãy để lại thông tin, chúng tôi sẽ liên hệ tư vấn cho bạn trong thời gian sớm nhất</p>
+            
+            <div class="contact-form" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="Họ và tên" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Số điện thoại" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Nội dung tin nhắn" required></textarea>
+                    </div>
+                    <button type="submit" class="btn primary">Gửi Tin Nhắn</button>
+                </form>
+            </div>
+            
+            <div class="contact-info" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>Địa chỉ</h4>
+                        <p>Hồ Chí Minh, Việt Nam</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>Điện thoại</h4>
+                        <p>0345 777 098</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>Email</h4>
+                        <p>datdevcoffee@gmail.com</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>Giờ làm việc</h4>
+                        <p>Thứ 2 - Chủ nhật: 8:00 - 22:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="logo">
+                        <a href="index.html">
+                            <img src="img/logoDG1.png" alt="DAT GROUP Logo">
+                            <span>DAT GROUP</span>
+                        </a>
+                    </div>
+                    <p>Cung cấp giải pháp công nghệ hàng đầu với dịch vụ Proxy, Thiết kế Website và Máy tính chuyên nghiệp.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61572545726677"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Dịch Vụ</h3>
+                    <ul>
+                        <li><a href="proxy.html">Dịch Vụ Proxy</a></li>
+                        <li><a href="pc.html">Dịch Vụ PC</a></li>
+                        <li><a href="website.html">Thiết Kế Website</a></li>
+                        <li><a href="https://zalo.me/0345777098">Tư Vấn Giải Pháp</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Hỗ Trợ</h3>
+                    <ul>
+                        <li><a href="tintuc.html">Tin Tức</a></li>
+                        <li><a href="#">Hướng Dẫn Sử Dụng</a></li>
+                        <li><a href="#">Câu Hỏi Thường Gặp</a></li>
+                        <li><a href="https://zalo.me/0345777098">Liên Hệ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h3>Đăng Ký Nhận Tin</h3>
+                    <p>Đăng ký để nhận thông tin mới nhất về dịch vụ và khuyến mãi từ chúng tôi.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email của bạn" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 DAT GROUP. Tất cả quyền được bảo lưu.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-amex"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Nút liên hệ và chat box -->
+    <div class="dg-contact-wrapper">
+        <div class="dg-contact-button dg-contact-chat" id="chatButton" style="background: linear-gradient(135deg, #ff6b6b, #ee5a52);">
+            <i class="fas fa-comment"></i>
+            <span class="dg-contact-tooltip">Chat với chúng tôi</span>
+            <span class="notification-badge">3</span>
+        </div>
+        <a href="https://zalo.me/0345777098" target="_blank" class="dg-contact-button dg-contact-zalo wiggle">
+            <img src="img/iconZalo.jpg" alt="Chat Zalo" width="50" style="border-radius: 50%;">
+            <i class="fab fa-zalo"></i>
+            <span class="dg-contact-tooltip">Chat Nhanh Zalo </span>
+            <span class="notification-badge">1</span>
+        </a>
+        
+        <a href="https://m.me/DatGroupProxy" target="_blank" class="dg-contact-button dg-contact-messenger">
+            <i class="fab fa-facebook-messenger"></i>
+            <span class="dg-contact-tooltip">Nhắn tin Messenger</span>
+        </a>
+        
+        <a href="https://t.me/datdevcoffee" target="_blank" class="dg-contact-button dg-contact-telegram">
+            <i class="fab fa-telegram-plane"></i>
+            <span class="dg-contact-tooltip">Chat Telegram</span>
+        </a>
+    </div>
+    
+    <div class="dg-chat-box" id="chatBox">
+        <div class="dg-chat-header">
+            <div class="dg-chat-title">
+                <i class="fas fa-comment-dots"></i>
+                Hỗ trợ trực tuyến
+            </div>
+            <button class="dg-chat-close" id="closeChat">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="dg-chat-body">
+            <div class="dg-chat-message received">
+                <div class="dg-message-content">
+                    Xin chào! Tôi có thể giúp gì cho bạn?
+                </div>
+            </div>
+            <div class="dg-chat-message received">
+                <div class="dg-message-content">
+                    Chào mừng bạn đến với DAT GROUP. Chúng tôi cung cấp dịch vụ Proxy, PC và Thiết kế Website Tận Tâm và Chất Lượng
+                </div>
+            </div>
+        </div>
+        <div class="dg-chat-footer">
+            <input type="text" class="dg-chat-input" placeholder="Nhập tin nhắn của bạn...">
+            <button class="dg-chat-send">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="index.js"></script>
+
+    <!-- Page Transition Loader -->
+<div class="page-transition" id="pageLoader">
+    <div class="loading-content">
+        <img src="img/logoDG1.png" alt="DAT GROUP Loading" class="loading-logo">
+        <div class="loading-text">Đang tải trang...</div>
+    </div>
+</div>
+</body>
+</html>

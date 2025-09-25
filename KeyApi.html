@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý API - DAT GROUP</title>
+    <link rel="icon" href="img/logoDG1.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #f72585;
+            --success-color: #4cc9f0;
+            --warning-color: #f9c74f;
+            --error-color: #f94144;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --table-header: rgba(255, 255, 255, 0.1);
+            --table-row: rgba(255, 255, 255, 0.05);
+            --table-row-alt: rgba(255, 255, 255, 0.02);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: var(--light-color);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            font-weight: 700;
+            background: linear-gradient(90deg, #4cc9f0, #4361ee);
+            -webkit-background-clip: text;
+            -moz-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -moz-text-fill-color: transparent;
+            display: inline-block;
+        }
+        
+        .description {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+        
+        .card-title i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        input[type="text"], input[type="email"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus, input[type="email"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.3);
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        button:hover {
+            background: #3651d3;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:active {
+            transform: translateY(-1px);
+        }
+        
+        button.secondary {
+            background: var(--secondary-color);
+        }
+        
+        button.secondary:hover {
+            background: #2f0d8f;
+        }
+        
+        button.warning {
+            background: var(--warning-color);
+            color: #333;
+        }
+        
+        button.warning:hover {
+            background: #e6b301;
+        }
+        
+        button.error {
+            background: var(--error-color);
+        }
+        
+        button.error:hover {
+            background: #d03639;
+        }
+        
+        button.success {
+            background: var(--success-color);
+        }
+        
+        button.success:hover {
+            background: #3ab4db;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 15px;
+        }
+        
+        .api-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .api-table th {
+            background: var(--table-header);
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .api-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .api-table tr:nth-child(even) {
+            background: var(--table-row-alt);
+        }
+        
+        .api-table tr:hover {
+            background: rgba(67, 97, 238, 0.1);
+        }
+        
+        .api-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .api-key {
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 12px;
+            border-radius: 8px;
+            word-break: break-all;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 5px 0;
+        }
+        
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .table-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .table-btn {
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            border: none;
+            cursor: pointer;
+            color: white;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            padding: 16px 24px;
+            border-radius: 12px;
+            background: var(--success-color);
+            color: white;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .notification.error {
+            background: var(--error-color);
+        }
+        
+        .notification.warning {
+            background: var(--warning-color);
+            color: #333;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+        }
+        
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background: rgba(76, 201, 240, 0.2);
+            color: #4cc9f0;
+        }
+        
+        .status-inactive {
+            background: rgba(249, 65, 68, 0.2);
+            color: #f94144;
+        }
+        
+        .status-pending {
+            background: rgba(249, 199, 79, 0.2);
+            color: #f9c74f;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        .header-buttons {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .header-buttons button {
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        
+        .logout-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--error-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            white-space: nowrap;
+        }
+        
+        .expiry-options {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .expiry-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .expiry-option input[type="radio"] {
+            accent-color: var(--primary-color);
+        }
+        
+        .custom-expiry {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .custom-expiry input {
+            width: 100px;
+        }
+        
+        /* New styles for proxy selection */
+        .device-list {
+            margin-top: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.1);
+        }
+        
+        .device-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .device-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .device-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .device-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .proxy-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .proxy-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .proxy-item:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .proxy-item input[type="checkbox"] {
+            accent-color: var(--primary-color);
+        }
+        
+        .proxy-info {
+            flex: 1;
+        }
+        
+        .proxy-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .proxy-status {
+            font-size: 0.7rem;
+            opacity: 0.7;
+        }
+        
+        .status-online {
+            color: var(--success-color);
+        }
+        
+        .status-offline {
+            color: var(--error-color);
+        }
+        
+        .select-all {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .select-all input[type="checkbox"] {
+            accent-color: var(--primary-color);
+        }
+        
+        .warning-note {
+            margin-top: 15px;
+            padding: 12px 15px;
+            background: rgba(249, 199, 79, 0.1);
+            border-left: 4px solid var(--warning-color);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 1024px) {
+            .api-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .header-buttons {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .header-buttons button {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+            
+            .proxy-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .description {
+                font-size: 1rem;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .header-buttons {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-top: 20px;
+                width: 100%;
+                flex-direction: column;
+            }
+            
+            .header-buttons button {
+                width: 100%;
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .logout-btn {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin: 15px auto;
+                width: calc(100% - 40px);
+                display: block;
+            }
+            
+            .api-table {
+                font-size: 0.85rem;
+            }
+            
+            .api-table th,
+            .api-table td {
+                padding: 10px 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .card-title {
+                font-size: 1.5rem;
+            }
+            
+            .header-buttons button {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .header-buttons button i {
+                font-size: 0.9rem;
+            }
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        
+        .terminal-code {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 15px 0;
+            border: 1px solid #333;
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .code-title {
+            font-weight: bold;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-key"></i> Quản lý API - DAT GROUP</h1>
+            <p class="description">Tạo và quản lý các API Key để sử dụng với hệ thống Proxy của DAT GROUP</p>
+            <div class="header-buttons">
+                <button onclick="goToProxyManager()" class="secondary">
+                    <i class="fas fa-network-wired"></i> Quản lý Proxy
+                </button>
+                <button onclick="goHome()" class="secondary">
+                    <i class="fas fa-home"></i> Trang chủ
+                </button>
+                <button onclick="buyProxy()" class="success">
+                    <i class="fas fa-shopping-cart"></i> Mua proxy
+                </button>
+            </div>
+        </header>
+        
+        <!-- Nút đăng xuất -->
+        <button id="logout-btn" class="logout-btn" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+        </button>
+        
+        <!-- Card tạo API mới -->
+        <div class="card" id="create-api-card">
+            <h2 class="card-title"><i class="fas fa-plus-circle"></i> Tạo API Key mới</h2>
+            
+            <div class="form-group">
+                <label for="api-name">Tên API Key</label>
+                <input type="text" id="api-name" placeholder="Nhập tên cho API Key (ví dụ: Dự án XYZ)">
+            </div>
+            
+            <div class="form-group">
+                <label for="api-description">Mô tả (Tùy chọn)</label>
+                <textarea id="api-description" placeholder="Nhập mô tả cho API Key này..." rows="3"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="api-permissions">Quyền hạn</label>
+                <select id="api-permissions">
+                    <option value="read">Chỉ đọc (xem danh sách proxy)</option>
+                    <option value="read-write">Đọc và ghi (xem và xoay proxy)</option>
+                    <option value="full">Toàn quyền (quản lý hoàn toàn)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Thiết bị & Proxy</label>
+                <div class="device-list" id="device-list">
+                    <!-- Device list will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Thời hạn</label>
+                <div class="expiry-options">
+                    <div class="expiry-option">
+                        <input type="radio" id="expiry-preset" name="expiry-type" value="preset" checked onchange="toggleExpiryType()">
+                        <label for="expiry-preset">Thời hạn có sẵn</label>
+                    </div>
+                    <div class="expiry-option">
+                        <input type="radio" id="expiry-custom" name="expiry-type" value="custom" onchange="toggleExpiryType()">
+                        <label for="expiry-custom">Tùy chỉnh số ngày</label>
+                    </div>
+                </div>
+                
+                <div id="preset-expiry">
+                    <select id="api-expiry">
+                        <option value="7">7 ngày</option>
+                        <option value="30" selected>30 ngày</option>
+                        <option value="90">90 ngày</option>
+                        <option value="365">1 năm</option>
+                        <option value="0">Vĩnh viễn</option>
+                    </select>
+                </div>
+                
+                <div id="custom-expiry" style="display: none;">
+                    <div class="custom-expiry">
+                        <input type="number" id="custom-expiry-days" min="1" max="3650" placeholder="Số ngày">
+                        <span>ngày</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="warning-note">
+                <strong>Cần trọng!</strong> Nếu chọn từ 2 thiết bị trở lên hoặc để Proxy riêng, API Key này sẽ có quyền truy cập tất cả Proxy của thiết bị đã chọn.
+            </div>
+            
+            <button id="create-api-btn" onclick="createAPIKey()">
+                <i class="fas fa-key"></i> Tạo API Key
+            </button>
+        </div>
+        
+        <!-- Card danh sách API -->
+        <div class="card" id="api-list-card">
+            <h2 class="card-title"><i class="fas fa-list"></i> Danh sách API Key của bạn</h2>
+            
+            <div class="actions">
+                <button id="refresh-btn" onclick="refreshAPIList()" class="secondary">
+                    <i class="fas fa-redo"></i> Làm mới
+                </button>
+                
+                <button id="export-btn" onclick="exportAPIKeys()" class="success">
+                    <i class="fas fa-download"></i> Xuất danh sách
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="api-table">
+                    <thead>
+                        <tr>
+                            <th width="200px">Tên</th>
+                            <th>API Key</th>
+                            <th width="120px">Quyền hạn</th>
+                            <th width="120px">Trạng thái</th>
+                            <th width="150px">Ngày tạo</th>
+                            <th width="150px">Hết hạn</th>
+                            <th width="150px">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="api-table-body">
+                        <!-- Nội dung bảng sẽ được thêm bằng JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Card mã cài đặt Mikrotik -->
+        <div class="card" id="mikrotik-setup-card">
+            <h2 class="card-title"><i class="fas fa-terminal"></i> Cài đặt Mikrotik</h2>
+            
+            <div class="form-group">
+                <h3>1. Sao chép mã cài đặt cho Mikrotik</h3>
+                <p>Dán mã này vào terminal Mikrotik để tự động cài đặt và lấy Device ID:</p>
+                
+                <div class="terminal-code">
+                    <div class="code-header">
+                        <span class="code-title">Mã cài đặt Mikrotik</span>
+                        <button class="copy-btn" onclick="copyToClipboard(document.getElementById('mikrotik-code').textContent)">
+                            <i class="fas fa-copy"></i> Sao chép
+                        </button>
+                    </div>
+                    <pre id="mikrotik-code"># Script cài đặt Mikrotik cho DAT GROUP Proxy
+# Chạy toàn bộ script này trong terminal Mikrotik
+
+# Tạo script tự động lấy Device ID
+:local deviceId [/system identity get name];
+:local apiUrl "https://api.tsproxy.com/v1/public/register-device";
+
+# Gửi yêu cầu đăng ký thiết bị
+/tool fetch url="$apiUrl" mode=https http-method=post \
+  http-data="{\"deviceId\":\"$deviceId\",\"timestamp\":[/system clock get time]}" \
+  output=user;
+
+# Hiển thị thông tin
+:put "Device ID của bạn là: $deviceId";
+:put "Hãy sử dụng Device ID này cùng với API Key để kết nối với hệ thống proxy.";</pre>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <h3>2. Hướng dẫn sử dụng</h3>
+                <p>Sau khi chạy script trên Mikrotik, bạn sẽ nhận được Device ID. Sử dụng Device ID này cùng với API Key đã tạo để kết nối với trang quản lý Proxy.</p>
+                <button onclick="goToProxyManager()" class="success">
+                    <i class="fas fa-external-link-alt"></i> Mở trang quản lý Proxy
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // ========== QUẢN LÝ API ==========
+        
+        // Lưu trữ API keys
+        let apiKeys = [];
+        
+        // Dữ liệu mẫu về thiết bị và proxy
+        const deviceData = [
+            {
+                id: 'device-1',
+                name: 'Mr Dari X',
+                proxies: [
+                    { id: 'proxy-1-1', name: 'Proxy A1', status: 'online' },
+                    { id: 'proxy-1-2', name: 'Proxy A2', status: 'online' },
+                    { id: 'proxy-1-3', name: 'Proxy A3', status: 'offline' },
+                    { id: 'proxy-1-4', name: 'Proxy A4', status: 'online' }
+                ]
+            },
+            {
+                id: 'device-2',
+                name: 'Router Pro',
+                proxies: [
+                    { id: 'proxy-2-1', name: 'Proxy B1', status: 'online' },
+                    { id: 'proxy-2-2', name: 'Proxy B2', status: 'online' },
+                    { id: 'proxy-2-3', name: 'Proxy B3', status: 'online' }
+                ]
+            },
+            {
+                id: 'device-3',
+                name: 'Mikrotik Home',
+                proxies: [
+                    { id: 'proxy-3-1', name: 'Proxy C1', status: 'offline' },
+                    { id: 'proxy-3-2', name: 'Proxy C2', status: 'online' }
+                ]
+            }
+        ];
+        
+        // Điều hướng về trang chủ
+        function goHome() {
+            window.location.href = "https://datgroup.fun";
+        }
+        
+        // Điều hướng đến trang mua proxy
+        function buyProxy() {
+            window.location.href = "https://datgroup.fun/proxy";
+        }
+        
+        // Điều hướng đến trang quản lý Proxy
+        function goToProxyManager() {
+            window.location.href = "api.html";
+        }
+        
+        // Hiển thị danh sách thiết bị và proxy
+        function renderDeviceList() {
+            const deviceList = document.getElementById('device-list');
+            deviceList.innerHTML = '';
+            
+            deviceData.forEach(device => {
+                const deviceItem = document.createElement('div');
+                deviceItem.className = 'device-item';
+                
+                // Tạo ID duy nhất cho select all checkbox
+                const selectAllId = `select-all-${device.id}`;
+                
+                deviceItem.innerHTML = `
+                    <div class="device-header">
+                        <input type="checkbox" id="device-${device.id}" class="device-checkbox" onchange="toggleDeviceSelection('${device.id}')">
+                        <label for="device-${device.id}" class="device-name">${device.name}</label>
+                    </div>
+                    <div class="select-all">
+                        <input type="checkbox" id="${selectAllId}" onchange="toggleAllProxies('${device.id}')">
+                        <label for="${selectAllId}">Chọn tất cả proxy</label>
+                    </div>
+                    <div class="proxy-list" id="proxy-list-${device.id}">
+                        ${device.proxies.map(proxy => `
+                            <div class="proxy-item">
+                                <input type="checkbox" id="proxy-${proxy.id}" name="proxy-${device.id}" class="proxy-checkbox" onchange="updateSelectAll('${device.id}')">
+                                <div class="proxy-info">
+                                    <div class="proxy-name">${proxy.name}</div>
+                                    <div class="proxy-status ${proxy.status === 'online' ? 'status-online' : 'status-offline'}">
+                                        ${proxy.status === 'online' ? 'Online' : 'Offline'}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                deviceList.appendChild(deviceItem);
+            });
+        }
+        
+        // Chọn/bỏ chọn tất cả proxy của một thiết bị
+        function toggleAllProxies(deviceId) {
+            const selectAll = document.getElementById(`select-all-${deviceId}`);
+            const proxyCheckboxes = document.querySelectorAll(`input[name="proxy-${deviceId}"]`);
+            
+            proxyCheckboxes.forEach(checkbox => {
+                checkbox.checked = selectAll.checked;
+            });
+            
+            // Cập nhật trạng thái của thiết bị
+            updateDeviceSelection(deviceId);
+        }
+        
+        // Cập nhật trạng thái "Chọn tất cả" khi thay đổi lựa chọn proxy
+        function updateSelectAll(deviceId) {
+            const proxyCheckboxes = document.querySelectorAll(`input[name="proxy-${deviceId}"]`);
+            const selectAll = document.getElementById(`select-all-${deviceId}`);
+            const deviceCheckbox = document.getElementById(`device-${deviceId}`);
+            
+            const allChecked = Array.from(proxyCheckboxes).every(cb => cb.checked);
+            const someChecked = Array.from(proxyCheckboxes).some(cb => cb.checked);
+            
+            selectAll.checked = allChecked;
+            selectAll.indeterminate = someChecked && !allChecked;
+            
+            // Cập nhật trạng thái của thiết bị
+            deviceCheckbox.checked = someChecked;
+            deviceCheckbox.indeterminate = someChecked && !allChecked;
+        }
+        
+        // Chọn/bỏ chọn tất cả proxy của một thiết bị khi chọn thiết bị
+        function toggleDeviceSelection(deviceId) {
+            const deviceCheckbox = document.getElementById(`device-${deviceId}`);
+            const proxyCheckboxes = document.querySelectorAll(`input[name="proxy-${deviceId}"]`);
+            const selectAll = document.getElementById(`select-all-${deviceId}`);
+            
+            if (deviceCheckbox.checked) {
+                // Nếu chọn thiết bị, chọn tất cả proxy
+                proxyCheckboxes.forEach(checkbox => {
+                    checkbox.checked = true;
+                });
+                selectAll.checked = true;
+                selectAll.indeterminate = false;
+            } else {
+                // Nếu bỏ chọn thiết bị, bỏ chọn tất cả proxy
+                proxyCheckboxes.forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                selectAll.checked = false;
+                selectAll.indeterminate = false;
+            }
+        }
+        
+        // Cập nhật trạng thái của thiết bị dựa trên các proxy được chọn
+        function updateDeviceSelection(deviceId) {
+            const proxyCheckboxes = document.querySelectorAll(`input[name="proxy-${deviceId}"]`);
+            const deviceCheckbox = document.getElementById(`device-${deviceId}`);
+            
+            const someChecked = Array.from(proxyCheckboxes).some(cb => cb.checked);
+            const allChecked = Array.from(proxyCheckboxes).every(cb => cb.checked);
+            
+            deviceCheckbox.checked = someChecked;
+            deviceCheckbox.indeterminate = someChecked && !allChecked;
+        }
+        
+        // Chuyển đổi giữa thời hạn có sẵn và tùy chỉnh
+        function toggleExpiryType() {
+            const presetExpiry = document.getElementById('preset-expiry');
+            const customExpiry = document.getElementById('custom-expiry');
+            const expiryType = document.querySelector('input[name="expiry-type"]:checked').value;
+            
+            if (expiryType === 'preset') {
+                presetExpiry.style.display = 'block';
+                customExpiry.style.display = 'none';
+            } else {
+                presetExpiry.style.display = 'none';
+                customExpiry.style.display = 'block';
+            }
+        }
+        
+        // Tạo API Key mới
+        function createAPIKey() {
+            const name = document.getElementById('api-name').value.trim();
+            const description = document.getElementById('api-description').value.trim();
+            const permissions = document.getElementById('api-permissions').value;
+            const expiryType = document.querySelector('input[name="expiry-type"]:checked').value;
+            
+            // Lấy thời hạn
+            let expiryDays;
+            if (expiryType === 'preset') {
+                expiryDays = parseInt(document.getElementById('api-expiry').value);
+            } else {
+                expiryDays = parseInt(document.getElementById('custom-expiry-days').value);
+                if (isNaN(expiryDays) || expiryDays < 1) {
+                    showNotification('Vui lòng nhập số ngày hợp lệ', 'error');
+                    return;
+                }
+            }
+            
+            if (!name) {
+                showNotification('Vui lòng nhập tên cho API Key', 'error');
+                return;
+            }
+            
+            // Lấy danh sách proxy được chọn
+            const selectedProxies = [];
+            const proxyCheckboxes = document.querySelectorAll('.proxy-checkbox:checked');
+            
+            proxyCheckboxes.forEach(checkbox => {
+                const proxyId = checkbox.id.replace('proxy-', '');
+                selectedProxies.push(proxyId);
+            });
+            
+            if (selectedProxies.length === 0) {
+                showNotification('Vui lòng chọn ít nhất một proxy', 'error');
+                return;
+            }
+            
+            // Hiển thị trạng thái loading
+            const createBtn = document.getElementById('create-api-btn');
+            const originalText = createBtn.innerHTML;
+            createBtn.innerHTML = '<span class="loading"></span> Đang tạo...';
+            createBtn.disabled = true;
+            
+            // Mô phỏng quá trình tạo API Key
+            setTimeout(() => {
+                // Tạo API Key ngẫu nhiên
+                const apiKey = generateAPIKey();
+                
+                // Tính ngày hết hạn
+                const createdDate = new Date();
+                const expiryDate = new Date();
+                expiryDate.setDate(createdDate.getDate() + expiryDays);
+                
+                // Tạo đối tượng API Key mới
+                const newAPIKey = {
+                    id: generateId(),
+                    name: name,
+                    description: description,
+                    key: apiKey,
+                    permissions: permissions,
+                    status: 'active',
+                    created: createdDate.toISOString().split('T')[0],
+                    expiry: expiryDays === 0 ? 'Vĩnh viễn' : expiryDate.toISOString().split('T')[0],
+                    devices: getSelectedDevices(),
+                    proxies: selectedProxies
+                };
+                
+                // Thêm vào danh sách
+                apiKeys.unshift(newAPIKey);
+                
+                // Lưu vào localStorage
+                saveAPIKeys();
+                
+                // Làm mới danh sách hiển thị
+                renderAPIList();
+                
+                // Reset form
+                document.getElementById('api-name').value = '';
+                document.getElementById('api-description').value = '';
+                document.getElementById('api-permissions').value = 'read';
+                
+                // Bỏ chọn tất cả proxy
+                const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+                allCheckboxes.forEach(checkbox => {
+                    checkbox.checked = false;
+                    checkbox.indeterminate = false;
+                });
+                
+                // Khôi phục nút tạo
+                createBtn.innerHTML = originalText;
+                createBtn.disabled = false;
+                
+                // Hiển thị thông báo thành công
+                showNotification(`API Key "${name}" đã được tạo thành công!`, 'success');
+            }, 1500);
+        }
+        
+        // Lấy danh sách thiết bị được chọn
+        function getSelectedDevices() {
+            const selectedDevices = [];
+            const deviceCheckboxes = document.querySelectorAll('.device-checkbox:checked');
+            
+            deviceCheckboxes.forEach(checkbox => {
+                const deviceId = checkbox.id.replace('device-', '');
+                const device = deviceData.find(d => d.id === deviceId);
+                if (device) {
+                    selectedDevices.push({
+                        id: device.id,
+                        name: device.name
+                    });
+                }
+            });
+            
+            return selectedDevices;
+        }
+        
+        // Tạo ID ngẫu nhiên
+        function generateId() {
+            return 'id-' + Math.random().toString(36).substr(2, 9);
+        }
+        
+        // Tạo API Key ngẫu nhiên
+        function generateAPIKey() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let result = 'dg_';
+            for (let i = 0; i < 32; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+        
+        // Hiển thị danh sách API Key
+        function renderAPIList() {
+            const tableBody = document.getElementById('api-table-body');
+            
+            if (apiKeys.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="empty-state">
+                            <i class="fas fa-key"></i>
+                            <p>Bạn chưa có API Key nào. Hãy tạo API Key đầu tiên của bạn!</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tableBody.innerHTML = apiKeys.map(api => `
+                <tr>
+                    <td>
+                        <strong>${api.name}</strong>
+                        ${api.description ? `<br><small>${api.description}</small>` : ''}
+                    </td>
+                    <td>
+                        <div class="api-key">
+                            <span>${api.key}</span>
+                            <button class="copy-btn" onclick="copyToClipboard('${api.key}')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="status-badge ${
+                            api.permissions === 'read' ? 'status-pending' : 
+                            api.permissions === 'read-write' ? 'status-active' : 'status-inactive'
+                        }">
+                            ${api.permissions === 'read' ? 'Chỉ đọc' : 
+                              api.permissions === 'read-write' ? 'Đọc & Ghi' : 'Toàn quyền'}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="status-badge ${api.status === 'active' ? 'status-active' : 'status-inactive'}">
+                            ${api.status === 'active' ? 'Đang hoạt động' : 'Đã vô hiệu'}
+                        </span>
+                    </td>
+                    <td>${api.created}</td>
+                    <td>${api.expiry}</td>
+                    <td>
+                        <div class="table-actions">
+                            <button class="table-btn secondary" onclick="toggleAPIStatus('${api.id}')">
+                                <i class="fas fa-power-off"></i> ${api.status === 'active' ? 'Tắt' : 'Bật'}
+                            </button>
+                            <button class="table-btn error" onclick="deleteAPIKey('${api.id}')">
+                                <i class="fas fa-trash"></i> Xóa
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // Bật/tắt trạng thái API Key
+        function toggleAPIStatus(id) {
+            const api = apiKeys.find(key => key.id === id);
+            if (api) {
+                api.status = api.status === 'active' ? 'inactive' : 'active';
+                saveAPIKeys();
+                renderAPIList();
+                
+                showNotification(`API Key "${api.name}" đã được ${api.status === 'active' ? 'kích hoạt' : 'vô hiệu hóa'}`, 'success');
+            }
+        }
+        
+        // Xóa API Key
+        function deleteAPIKey(id) {
+            if (confirm('Bạn có chắc chắn muốn xóa API Key này?')) {
+                const apiIndex = apiKeys.findIndex(key => key.id === id);
+                if (apiIndex !== -1) {
+                    const apiName = apiKeys[apiIndex].name;
+                    apiKeys.splice(apiIndex, 1);
+                    saveAPIKeys();
+                    renderAPIList();
+                    
+                    showNotification(`API Key "${apiName}" đã được xóa`, 'success');
+                }
+            }
+        }
+        
+        // Làm mới danh sách API
+        function refreshAPIList() {
+            const refreshBtn = document.getElementById('refresh-btn');
+            const originalText = refreshBtn.innerHTML;
+            
+            refreshBtn.innerHTML = '<span class="loading"></span> Đang làm mới...';
+            refreshBtn.disabled = true;
+            
+            setTimeout(() => {
+                loadAPIKeys();
+                renderAPIList();
+                
+                refreshBtn.innerHTML = originalText;
+                refreshBtn.disabled = false;
+                
+                showNotification('Danh sách API Key đã được làm mới', 'success');
+            }, 1000);
+        }
+        
+        // Xuất danh sách API Key
+        function exportAPIKeys() {
+            if (apiKeys.length === 0) {
+                showNotification('Không có API Key nào để xuất', 'warning');
+                return;
+            }
+            
+            const exportData = JSON.stringify(apiKeys, null, 2);
+            const blob = new Blob([exportData], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `datgroup-api-keys-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('Danh sách API Key đã được xuất thành công', 'success');
+        }
+        
+        // Sao chép văn bản vào clipboard
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification('Đã sao chép vào clipboard', 'success');
+            }).catch(err => {
+                console.error('Lỗi khi sao chép: ', err);
+                showNotification('Lỗi khi sao chép', 'error');
+            });
+        }
+        
+        // Hiển thị thông báo
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification';
+            notification.classList.add(type, 'show');
+            
+            // Thêm icon tương ứng
+            let icon = 'fa-check-circle';
+            if (type === 'error') icon = 'fa-exclamation-circle';
+            if (type === 'warning') icon = 'fa-exclamation-triangle';
+            
+            notification.innerHTML = `<i class="fas ${icon}"></i> ${message}`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+        
+        // Lưu API Keys vào localStorage
+        function saveAPIKeys() {
+            localStorage.setItem('datgroup-api-keys', JSON.stringify(apiKeys));
+        }
+        
+        // Tải API Keys từ localStorage
+        function loadAPIKeys() {
+            const savedKeys = localStorage.getItem('datgroup-api-keys');
+            if (savedKeys) {
+                apiKeys = JSON.parse(savedKeys);
+            }
+        }
+        
+        // Đăng xuất
+        function logout() {
+            if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                // Xóa dữ liệu đăng nhập (trong thực tế sẽ gọi API đăng xuất)
+                localStorage.removeItem('datgroup-auth-token');
+                showNotification('Đã đăng xuất thành công', 'success');
+                
+                // Chuyển hướng về trang đăng nhập
+                setTimeout(() => {
+                    window.location.href = "https://datgroup.fun/login";
+                }, 1500);
+            }
+        }
+        
+        // Khởi tạo trang
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tải API Keys từ localStorage
+            loadAPIKeys();
+            
+            // Hiển thị danh sách API Key
+            renderAPIList();
+            
+            // Hiển thị danh sách thiết bị và proxy
+            renderDeviceList();
+            
+            // Hiển thị thông báo chào mừng
+            setTimeout(() => {
+                showNotification('Chào mừng bạn đến với trang quản lý API của DAT GROUP!', 'success');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

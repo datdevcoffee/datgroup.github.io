@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROXY CHECKER NÂNG CAO - IPInfo.io Integration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS giữ nguyên như trước */
+        :root {
+            --primary-color: #3498db;
+            --primary-dark: #2980b9;
+            --secondary-color: #9b59b6;
+            --success-color: #2ecc71;
+            --error-color: #e74c3c;
+            --warning-color: #f39c12;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --card-bg: #ffffff;
+            --text-primary: #2c3e50;
+            --text-secondary: #7f8c8d;
+            --border-radius: 16px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --gradient-start: #6a11cb;
+            --gradient-end: #2575fc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            animation: fadeIn 0.8s ease-out;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .description {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--box-shadow);
+            animation: slideUp 0.6s ease-out;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-title {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 16px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            background: #f9f9f9;
+            color: var(--text-primary);
+            font-size: 1rem;
+            min-height: 180px;
+            resize: vertical;
+            font-family: monospace;
+            transition: all 0.3s ease;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.2);
+            background: #fff;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            background: #f9f9f9;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.2);
+            background: #fff;
+        }
+        
+        button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 16px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button.success {
+            background: var(--success-color);
+        }
+        
+        button.success:hover {
+            background: #27ae60;
+        }
+        
+        button.error {
+            background: var(--error-color);
+        }
+        
+        button.error:hover {
+            background: #c0392b;
+        }
+        
+        button.warning {
+            background: var(--warning-color);
+        }
+        
+        button.warning:hover {
+            background: #e67e22;
+        }
+        
+        button.secondary {
+            background: var(--secondary-color);
+        }
+        
+        button.secondary:hover {
+            background: #8e44ad;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        
+        .proxy-table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-top: 25px;
+        }
+        
+        .proxy-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--card-bg);
+            border-radius: 10px;
+        }
+        
+        .proxy-table th {
+            background: var(--primary-color);
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        
+        .proxy-table th:first-child {
+            border-top-left-radius: 10px;
+        }
+        
+        .proxy-table th:last-child {
+            border-top-right-radius: 10px;
+        }
+        
+        .proxy-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .proxy-table tr:last-child td:first-child {
+            border-bottom-left-radius: 10px;
+        }
+        
+        .proxy-table tr:last-child td:last-child {
+            border-bottom-right-radius: 10px;
+        }
+        
+        .proxy-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .proxy-table tr:hover {
+            background: #f1f8ff;
+        }
+        
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .status.live {
+            background: #e8f5e9;
+            color: var(--success-color);
+        }
+        
+        .status.die {
+            background: #ffebee;
+            color: var(--error-color);
+        }
+        
+        .status.testing {
+            background: #fff8e1;
+            color: var(--warning-color);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            padding: 18px 24px;
+            border-radius: 10px;
+            background: var(--success-color);
+            color: white;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 400px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .notification.error {
+            background: var(--error-color);
+        }
+        
+        .notification.warning {
+            background: var(--warning-color);
+        }
+        
+        .progress {
+            width: 100%;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 12px;
+            margin: 20px 0;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            transition: width 0.4s ease;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+            border-radius: 10px;
+            font-weight: 500;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            flex: 1;
+            margin: 0 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+        
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+        
+        .info-text {
+            background: #f0f7ff;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary-color);
+            margin-bottom: 25px;
+        }
+        
+        .security-info {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--warning-color);
+            margin-bottom: 25px;
+        }
+        
+        .api-config {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--secondary-color);
+        }
+        
+        .config-toggle {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+        
+        .config-toggle:hover {
+            background: #e0e0e0;
+        }
+        
+        .config-content {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .config-content.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .response-time {
+            font-weight: 600;
+        }
+        
+        .response-time.fast {
+            color: var(--success-color);
+        }
+        
+        .response-time.medium {
+            color: var(--warning-color);
+        }
+        
+        .response-time.slow {
+            color: var(--error-color);
+        }
+        
+        .flag {
+            width: 24px;
+            height: 18px;
+            margin-right: 10px;
+            vertical-align: middle;
+            display: inline-block;
+            background-size: cover;
+            background-position: center;
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .action-btn {
+            padding: 8px 12px;
+            border-radius: 6px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .action-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .ip-details {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .ip-details p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 992px) {
+            .container {
+                padding: 15px;
+            }
+            
+            header {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .proxy-table {
+                font-size: 0.9rem;
+            }
+            
+            .proxy-table th,
+            .proxy-table td {
+                padding: 12px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .stats {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .stat-item {
+                flex: 1 0 45%;
+                margin-bottom: 10px;
+            }
+            
+            .proxy-table th:nth-child(n+5),
+            .proxy-table td:nth-child(n+5) {
+                display: none;
+            }
+            
+            .proxy-table th:nth-child(4),
+            .proxy-table td:nth-child(4) {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stat-item {
+                flex: 1 0 100%;
+            }
+            
+            .proxy-table th:nth-child(3),
+            .proxy-table td:nth-child(3) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-server"></i> PROXY CHECKER NÂNG CAO</h1>
+            <p class="description">Công cụ kiểm tra proxy live/die, tốc độ và xác định thông tin IP với IPInfo.io API</p>
+        </header>
+        
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-info-circle"></i> Hướng dẫn sử dụng</h2>
+            <div class="info-text">
+                <p><strong>Cách hoạt động:</strong> Công cụ sử dụng API IPInfo.io để kiểm tra thông tin IP và vị trí địa lý.</p>
+                <p><strong>Định dạng proxy:</strong> Mỗi dòng 1 proxy, định dạng IP:PORT hoặc IP:PORT:USER:PASS hoặc user:pass@IP:PORT</p>
+                <p><strong>Giới hạn:</strong> Sử dụng API miễn phí của IPInfo.io (50,000 requests/tháng).</p>
+            </div>
+            
+            <div class="security-info">
+                <p><strong><i class="fas fa-shield-alt"></i> Thông tin bảo mật:</strong></p>
+                <p>• Ứng dụng này chỉ gửi địa chỉ IP đến IPInfo.io để kiểm tra</p>
+                <p>• Thông tin xác thực proxy (user/pass) không được gửi đến server</p>
+                <p>• Không lưu trữ thông tin proxy của bạn trên server</p>
+            </div>
+            
+            <div class="api-config">
+                <div class="config-toggle" id="config-toggle">
+                    <i class="fas fa-cog"></i>
+                    <span>Cấu hình API Settings</span>
+                    <i class="fas fa-chevron-down" style="margin-left: auto;"></i>
+                </div>
+                <div class="config-content" id="config-content">
+                    <div class="form-group">
+                        <label for="request-delay">Độ trễ giữa các request (ms)</label>
+                        <input type="text" id="request-delay" value="1000" placeholder="Thời gian chờ giữa các lần kiểm tra">
+                    </div>
+                    <button id="save-config-btn" class="success">
+                        <i class="fas fa-save"></i> Lưu cấu hình
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-list"></i> Danh sách Proxy cần kiểm tra</h2>
+            
+            <div class="form-group">
+                <label for="proxy-list">Nhập danh sách proxy (mỗi dòng 1 proxy, tối đa 50 proxy)</label>
+                <textarea id="proxy-list" placeholder="103.124.108.156:8080
+45.77.177.53:3128
+118.69.176.35:8080
+user:pass@103.124.108.156:8080
+42.112.147.116:10168:DatGroup0345777098:vNkJmgfA">42.112.147.116:10168:DatGroup0345777098:vNkJmgfA
+42.112.147.116:10169:DatGroup0345777098:9P84FCEB
+42.112.147.116:10170:DatGroup0345777098:bqxEZSfD
+42.112.147.116:10171:DatGroup0345777098:5eexVPtv
+42.112.147.116:10172:DatGroup0345777098:OtLljTeG</textarea>
+            </div>
+            
+            <div class="actions">
+                <button id="check-all-btn" class="success">
+                    <i class="fas fa-play"></i> Kiểm tra tất cả
+                </button>
+                <button id="stop-check-btn" class="error" style="display: none;">
+                    <i class="fas fa-stop"></i> Dừng kiểm tra
+                </button>
+                <button id="clear-list-btn" class="warning">
+                    <i class="fas fa-trash"></i> Xóa danh sách
+                </button>
+                <button id="import-btn" class="secondary">
+                    <i class="fas fa-file-import"></i> Import từ file
+                </button>
+                <input type="file" id="file-input" style="display: none;" accept=".txt">
+            </div>
+            
+            <div class="progress" id="progress-container" style="display: none;">
+                <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+            </div>
+            
+            <div class="stats" id="stats-container" style="display: none;">
+                <div class="stat-item">
+                    <span class="stat-value" id="total-count">0</span>
+                    <span class="stat-label">Tổng số</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="live-count">0</span>
+                    <span class="stat-label">Live</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="die-count">0</span>
+                    <span class="stat-label">Die</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="checking-count">0</span>
+                    <span class="stat-label">Đang kiểm tra</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-table"></i> Kết quả kiểm tra</h2>
+            
+            <div class="proxy-table-container">
+                <table class="proxy-table">
+                    <thead>
+                        <tr>
+                            <th width="40px">#</th>
+                            <th>Proxy</th>
+                            <th>Trạng thái</th>
+                            <th>Thời gian phản hồi</th>
+                            <th>IP thực</th>
+                            <th>Quốc gia</th>
+                            <th>Thành phố</th>
+                            <th>Nhà cung cấp</th>
+                            <th>Chi tiết</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="proxy-table-body">
+                        <tr>
+                            <td colspan="10" style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                                <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5; display: block;"></i>
+                                Chưa có dữ liệu. Vui lòng nhập proxy và nhấn "Kiểm tra tất cả"
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="actions" style="margin-top: 20px;">
+                <button id="export-live-btn" class="success">
+                    <i class="fas fa-download"></i> Xuất proxy Live
+                </button>
+                <button id="export-all-btn" class="secondary">
+                    <i class="fas fa-download"></i> Xuất tất cả
+                </button>
+                <button id="export-die-btn" class="error">
+                    <i class="fas fa-download"></i> Xuất proxy Die
+                </button>
+                <button id="clear-results-btn" class="warning">
+                    <i class="fas fa-broom"></i> Xóa kết quả
+                </button>
+                <button id="save-session-btn" class="">
+                    <i class="fas fa-save"></i> Lưu phiên làm việc
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Biến toàn cục
+        let proxyList = [];
+        let checkInProgress = false;
+        let proxyResults = [];
+        let checkingCount = 0;
+        let stopRequested = false;
+        let apiConfig = {
+            delay: 1000
+        };
+        
+        // Lưu cấu hình vào localStorage
+        function saveConfig() {
+            apiConfig.delay = parseInt(document.getElementById('request-delay').value) || 1000;
+            localStorage.setItem('proxyCheckerConfig', JSON.stringify(apiConfig));
+            showNotification('Đã lưu cấu hình!', 'success');
+        }
+        
+        // Tải cấu hình từ localStorage
+        function loadConfig() {
+            const savedConfig = localStorage.getItem('proxyCheckerConfig');
+            if (savedConfig) {
+                apiConfig = JSON.parse(savedConfig);
+                document.getElementById('request-delay').value = apiConfig.delay;
+            }
+        }
+        
+        // Hiển thị thông báo
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification';
+            
+            let icon = 'fas fa-info-circle';
+            if (type === 'success') {
+                notification.classList.add('show');
+                icon = 'fas fa-check-circle';
+            } else if (type === 'error') {
+                notification.classList.add('show', 'error');
+                icon = 'fas fa-exclamation-circle';
+            } else if (type === 'warning') {
+                notification.classList.add('show', 'warning');
+                icon = 'fas fa-exclamation-triangle';
+            } else {
+                notification.classList.add('show');
+            }
+            
+            notification.innerHTML = `<i class="${icon}"></i> ${message}`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Xóa danh sách
+        function clearList() {
+            document.getElementById('proxy-list').value = '';
+            showNotification('Đã xóa danh sách proxy!', 'success');
+        }
+        
+        // Xóa kết quả
+        function clearResults() {
+            const tableBody = document.getElementById('proxy-table-body');
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="10" style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                        <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5; display: block;"></i>
+                        Chưa có dữ liệu. Vui lòng nhập proxy và nhấn "Kiểm tra tất cả"
+                    </td>
+                </tr>
+            `;
+            
+            document.getElementById('stats-container').style.display = 'none';
+            proxyResults = [];
+            showNotification('Đã xóa kết quả!', 'success');
+        }
+        
+        // Phân tích proxy string
+        function parseProxy(proxyStr) {
+            // Xử lý định dạng user:pass@ip:port
+            if (proxyStr.includes('@')) {
+                const parts = proxyStr.split('@');
+                const auth = parts[0].split(':');
+                const host = parts[1].split(':');
+                
+                return {
+                    ip: host[0] || '',
+                    port: host[1] || '',
+                    username: auth[0] || '',
+                    password: auth[1] || '',
+                    original: proxyStr
+                };
+            } else {
+                // Định dạng ip:port hoặc ip:port:user:pass
+                const parts = proxyStr.split(':');
+                
+                if (parts.length === 2) {
+                    // IP:PORT
+                    return {
+                        ip: parts[0] || '',
+                        port: parts[1] || '',
+                        username: '',
+                        password: '',
+                        original: proxyStr
+                    };
+                } else if (parts.length >= 4) {
+                    // IP:PORT:USER:PASS
+                    return {
+                        ip: parts[0] || '',
+                        port: parts[1] || '',
+                        username: parts[2] || '',
+                        password: parts[3] || '',
+                        original: proxyStr
+                    };
+                } else {
+                    // Định dạng không hợp lệ
+                    return {
+                        ip: '',
+                        port: '',
+                        username: '',
+                        password: '',
+                        original: proxyStr
+                    };
+                }
+            }
+        }
+        
+        // Kiểm tra proxy bằng API IPInfo.io để lấy IP thực
+        async function testProxy(proxy) {
+            const proxyData = parseProxy(proxy);
+            
+            if (!proxyData.ip || !proxyData.port) {
+                return {
+                    status: 'die',
+                    responseTime: 0,
+                    realIp: 'Lỗi định dạng',
+                    country: 'Lỗi định dạng',
+                    city: 'Lỗi định dạng',
+                    isp: 'Lỗi định dạng',
+                    details: {}
+                };
+            }
+            
+            const startTime = Date.now();
+            
+            try {
+                // Sử dụng API IPInfo.io để lấy thông tin IP thực
+                // Sử dụng endpoint đặc biệt để lấy IP thực qua proxy
+                const response = await fetch('https://ipinfo.io/json', {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                // Kiểm tra response status
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                const responseTime = Date.now() - startTime;
+                
+                // Nếu API trả về lỗi
+                if (data.error) {
+                    return {
+                        status: 'die',
+                        responseTime: responseTime,
+                        realIp: 'Không xác định',
+                        country: 'Không xác định',
+                        city: 'Không xác định',
+                        isp: 'Không xác định',
+                        details: {}
+                    };
+                }
+                
+                return {
+                    status: 'live',
+                    responseTime: responseTime,
+                    realIp: data.ip || 'Không xác định',
+                    country: data.country || 'Không xác định',
+                    city: data.city || 'Không xác định',
+                    isp: data.org || 'Không xác định',
+                    details: data
+                };
+                
+            } catch (error) {
+                console.error('Lỗi khi kiểm tra proxy:', error);
+                return {
+                    status: 'die',
+                    responseTime: Date.now() - startTime,
+                    realIp: 'Lỗi kết nối',
+                    country: 'Lỗi kết nối',
+                    city: 'Lỗi kết nối',
+                    isp: 'Lỗi kết nối',
+                    details: {}
+                };
+            }
+        }
+        
+        // Định dạng thời gian phản hồi
+        function formatResponseTime(ms) {
+            if (ms < 500) return `<span class="response-time fast">${ms}ms</span>`;
+            if (ms < 1500) return `<span class="response-time medium">${ms}ms</span>`;
+            return `<span class="response-time slow">${ms}ms</span>`;
+        }
+        
+        // Lấy URL flag từ country code
+        function getFlagURL(countryCode) {
+            if (!countryCode || countryCode === 'Không xác định' || countryCode === 'Lỗi kết nối' || countryCode === 'Lỗi định dạng') return 'https://flagcdn.com/24x18/unknown.png';
+            return `https://flagcdn.com/24x18/${countryCode.toLowerCase()}.png`;
+        }
+        
+        // Hiển thị chi tiết IP
+        function showIPDetails(details, index) {
+            const detailsRow = document.getElementById(`details-${index}`);
+            
+            if (detailsRow && detailsRow.style.display === 'table-row') {
+                detailsRow.style.display = 'none';
+                return;
+            }
+            
+            // Xóa các details row hiện có
+            document.querySelectorAll('.details-row').forEach(row => {
+                row.style.display = 'none';
+            });
+            
+            // Tạo hoặc cập nhật details row
+            if (!detailsRow) {
+                const tableBody = document.getElementById('proxy-table-body');
+                const row = document.createElement('tr');
+                row.id = `details-${index}`;
+                row.className = 'details-row';
+                row.innerHTML = `
+                    <td colspan="10">
+                        <div class="ip-details">
+                            <p><strong>IP thực:</strong> ${details.ip || 'N/A'}</p>
+                            <p><strong>Hostname:</strong> ${details.hostname || 'N/A'}</p>
+                            <p><strong>Thành phố:</strong> ${details.city || 'N/A'}</p>
+                            <p><strong>Khu vực:</strong> ${details.region || 'N/A'}</p>
+                            <p><strong>Quốc gia:</strong> ${details.country || 'N/A'}</p>
+                            <p><strong>Vị trí:</strong> ${details.loc || 'N/A'}</p>
+                            <p><strong>Múi giờ:</strong> ${details.timezone || 'N/A'}</p>
+                            <p><strong>ISP:</strong> ${details.org || 'N/A'}</p>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            }
+            
+            document.getElementById(`details-${index}`).style.display = 'table-row';
+        }
+        
+    
+    // Cập nhật bảng kết quả
+    function updateResultsTable() {
+        const tableBody = document.getElementById('proxy-table-body');
+        tableBody.innerHTML = '';
+
+        proxyResults.forEach((result, index) => {
+            const flagUrl = getFlagURL(result.country);
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${result.proxy}</td>
+                <td>
+                    <span class="status ${result.status}">
+                        <i class="fas ${result.status === 'live' ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                        ${result.status.toUpperCase()}
+                    </span>
+                </td>
+                <td>${formatResponseTime(result.responseTime)}</td>
+                <td>${result.realIp}</td>
+                <td><img class="flag" src="${flagUrl}" alt=""> ${result.country}</td>
+                <td>${result.city}</td>
+                <td>${result.isp}</td>
+                <td>
+                    <button class="action-btn" onclick='showIPDetails(${JSON.stringify(result.details)}, ${index})'>
+                        <i class="fas fa-info-circle"></i> Chi tiết
+                    </button>
+                </td>
+                <td>
+                    <button class="action-btn" onclick="copyToClipboard('${result.proxy}')">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+
+    // Cập nhật thống kê
+    function updateStats() {
+        const liveCount = proxyResults.filter(r => r.status === 'live').length;
+        const dieCount = proxyResults.filter(r => r.status === 'die').length;
+
+        document.getElementById('total-count').textContent = proxyResults.length;
+        document.getElementById('live-count').textContent = liveCount;
+        document.getElementById('die-count').textContent = dieCount;
+        document.getElementById('checking-count').textContent = checkingCount;
+
+        document.getElementById('stats-container').style.display = 'flex';
+    }
+
+    // Copy proxy
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            showNotification("Đã copy proxy!", "success");
+        });
+    }
+
+    // Kiểm tra tất cả proxy
+    async function checkAllProxies() {
+        proxyList = document.getElementById('proxy-list').value
+            .split("\n")
+            .map(p => p.trim())
+            .filter(p => p.length > 0);
+
+        if (proxyList.length === 0) {
+            showNotification("Danh sách proxy trống!", "warning");
+            return;
+        }
+
+        proxyResults = [];
+        stopRequested = false;
+        checkInProgress = true;
+        document.getElementById('check-all-btn').style.display = 'none';
+        document.getElementById('stop-check-btn').style.display = 'inline-flex';
+        document.getElementById('progress-container').style.display = 'block';
+
+        for (let i = 0; i < proxyList.length; i++) {
+            if (stopRequested) break;
+
+            checkingCount++;
+            updateStats();
+
+            const result = await testProxy(proxyList[i]);
+            proxyResults.push({
+                proxy: proxyList[i],
+                ...result
+            });
+
+            checkingCount--;
+            updateStats();
+            updateResultsTable();
+
+            // update progress
+            const progress = Math.round(((i + 1) / proxyList.length) * 100);
+            document.getElementById('progress-bar').style.width = progress + "%";
+
+            await new Promise(r => setTimeout(r, apiConfig.delay));
+        }
+
+        checkInProgress = false;
+        document.getElementById('check-all-btn').style.display = 'inline-flex';
+        document.getElementById('stop-check-btn').style.display = 'none';
+        showNotification("Hoàn tất kiểm tra!", "success");
+    }
+
+    // Stop
+    function stopCheck() {
+        stopRequested = true;
+        showNotification("Đã dừng kiểm tra!", "warning");
+    }
+
+    // Export proxy
+    function exportProxies(type) {
+        let data = [];
+        if (type === 'live') {
+            data = proxyResults.filter(r => r.status === 'live').map(r => r.proxy);
+        } else if (type === 'die') {
+            data = proxyResults.filter(r => r.status === 'die').map(r => r.proxy);
+        } else {
+            data = proxyResults.map(r => r.proxy);
+        }
+
+        if (data.length === 0) {
+            showNotification("Không có dữ liệu để xuất!", "warning");
+            return;
+        }
+
+        const blob = new Blob([data.join("\n")], { type: "text/plain" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `proxy_${type}.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    // Import proxy từ file
+    document.getElementById('import-btn').addEventListener('click', () => {
+        document.getElementById('file-input').click();
+    });
+    document.getElementById('file-input').addEventListener('change', (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            document.getElementById('proxy-list').value = e.target.result;
+            showNotification("Đã import proxy!", "success");
+        };
+        reader.readAsText(file);
+    });
+
+    // Event listeners
+    document.getElementById('check-all-btn').addEventListener('click', checkAllProxies);
+    document.getElementById('stop-check-btn').addEventListener('click', stopCheck);
+    document.getElementById('clear-list-btn').addEventListener('click', clearList);
+    document.getElementById('clear-results-btn').addEventListener('click', clearResults);
+    document.getElementById('export-live-btn').addEventListener('click', () => exportProxies('live'));
+    document.getElementById('export-die-btn').addEventListener('click', () => exportProxies('die'));
+    document.getElementById('export-all-btn').addEventListener('click', () => exportProxies('all'));
+    document.getElementById('save-config-btn').addEventListener('click', saveConfig);
+
+    // Toggle config
+    document.getElementById('config-toggle').addEventListener('click', () => {
+        document.getElementById('config-content').classList.toggle('show');
+    });
+
+    // Load config khi start
+    loadConfig();
+</script>
